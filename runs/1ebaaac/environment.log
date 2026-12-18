@@ -1,0 +1,4 @@
+3.10.12 2.3.0a0+ebedce2 12.3
+['NVIDIA H100 PCIe', 'NVIDIA H100 PCIe']
+[('deepspeed', '0.16.5+0c91f204'), ('flash-attn', '2.5.6'), ('transformer-engine', '1.12.0'), ('transformers', '4.51.3')]
+[('megablocks', 'None'), ('stk', 'None'), ('grouped_gemm', 'None')]

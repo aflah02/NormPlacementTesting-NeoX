@@ -1,0 +1,61 @@
+Revision f75b29dcea221f8a79f10efcf2902442a2882056
+[2026-12-18 22:48:48,747] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-18 22:48:48,758] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+RATIO base pre_norm layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
+RATIO base pre_norm layernorm block.input_layernorm.bias actual/reference 0.9999999 hooks 1
+RATIO base pre_norm layernorm block.post_attention_layernorm.weight actual/reference 0.9999999 hooks 1
+RATIO base pre_norm layernorm block.post_attention_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO base pre_norm layernorm head.norm.weight actual/reference 2.0000002 hooks 2
+RATIO base pre_norm layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm block.input_layernorm.norm.weight actual/reference 1.9999998 hooks 2
+RATIO base pre_norm te_layernorm block.input_layernorm.norm.bias actual/reference 1.9999998 hooks 2
+RATIO base pre_norm te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO base pre_norm te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+RATIO base pre_norm te_rmsnorm block.input_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO base pre_norm te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_rmsnorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+MISMATCHED_PARAMETER_COMPARISONS 11
+[2026-12-18 22:49:31,297] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 80) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/repo/logs/norm_placement_1459_testing/sequence_norms.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-18_22:49:31
+  host      : fe46c7866f64
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 81)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-18_22:49:31
+  host      : fe46c7866f64
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 80)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

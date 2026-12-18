@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=InMemoryExampleDatabase({})
+rootdir: /checkout/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... /usr/local/lib/python3.10/dist-packages/hypothesis/database.py:57: HypothesisWarning: The database setting is not configured, and the default location is unusable - falling back to an in-memory database for this session.  path='/checkout/.hypothesis/examples'
+  warnings.warn(
+collected 53 items
+Running 53 items in this shard: unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-seq-biases1-True-False-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-tied-biases2-False-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-parallel-biases3-True-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-layernorm-seq-biases4-True-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-rmsnorm-seq-biases5-False-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-layernorm-seq-biases6-False-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-seq-biases7-True-False-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-layernorm-parallel-biases8-False-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-tied-biases9-True-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-layernorm-seq-biases10-True-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-rmsnorm-seq-biases11-False-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-rmsnorm-parallel-biases12-False-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-layernorm-tied-biases13-True-False-True], unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[post_norm_outside_residual-False], unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[post_norm_inside_residual-True], unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[sandwich_norm-True], unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init, unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-final_norm], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-None], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides0-gpt_j_residual=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides1-te_layernorm_mlp=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides2-global/flash], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides3-global/flash], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides4-global/flash], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides5-global/flash], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides6-native], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides7-sequence_parallel=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides8-native projections], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides9-native projections], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides10-te_fp8_mha, te_columnparallel], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides11-requires], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides12-requires], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides13-exactly], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides14-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides15-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides16-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides17-non-negative], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides0-True], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides1-True], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides2-True], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides3-False], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides4-False], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides5-False], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides6-False], unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides7-False], unit/test_norm_placement.py::test_direct_validation, unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[False], unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[True], unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp, unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config0-only supports pre_norm], unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config1-requires final_norm=True]
+
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True-False] PASSED [  1%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-seq-biases1-True-False-False] PASSED [  3%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-tied-biases2-False-True-False] PASSED [  5%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-parallel-biases3-True-True-False] PASSED [  7%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-layernorm-seq-biases4-True-True-False] PASSED [  9%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-rmsnorm-seq-biases5-False-False-True] PASSED [ 11%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-layernorm-seq-biases6-False-True-False] PASSED [ 13%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-seq-biases7-True-False-False] PASSED [ 15%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-layernorm-parallel-biases8-False-True-True] PASSED [ 16%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-tied-biases9-True-True-False] PASSED [ 18%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-layernorm-seq-biases10-True-True-False] PASSED [ 20%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-rmsnorm-seq-biases11-False-False-True] PASSED [ 22%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-rmsnorm-parallel-biases12-False-True-False] PASSED [ 24%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm-layernorm-tied-biases13-True-False-True] PASSED [ 26%]
+tests/unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[post_norm_outside_residual-False] PASSED [ 28%]
+tests/unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[post_norm_inside_residual-True] PASSED [ 30%]
+tests/unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata[sandwich_norm-True] PASSED [ 32%]
+tests/unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init PASSED [ 33%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement] PASSED [ 35%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-final_norm] PASSED [ 37%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-None] PASSED [ 39%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides0-gpt_j_residual=False] PASSED [ 41%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides1-te_layernorm_mlp=False] PASSED [ 43%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides2-global/flash] PASSED [ 45%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides3-global/flash] PASSED [ 47%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides4-global/flash] PASSED [ 49%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides5-global/flash] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides6-native] PASSED [ 52%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides7-sequence_parallel=False] PASSED [ 54%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides8-native projections] PASSED [ 56%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides9-native projections] PASSED [ 58%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides10-te_fp8_mha, te_columnparallel] PASSED [ 60%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides11-requires] PASSED [ 62%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides12-requires] PASSED [ 64%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides13-exactly] PASSED [ 66%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides14-non-negative] PASSED [ 67%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides15-non-negative] PASSED [ 69%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides16-non-negative] PASSED [ 71%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides17-non-negative] PASSED [ 73%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides0-True] PASSED [ 75%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides1-True] PASSED [ 77%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides2-True] PASSED [ 79%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides3-False] PASSED [ 81%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides4-False] PASSED [ 83%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides5-False] PASSED [ 84%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides6-False] PASSED [ 86%]
+tests/unit/test_norm_placement.py::test_fused_sandwich_zero_gain_warning[overrides7-False] PASSED [ 88%]
+tests/unit/test_norm_placement.py::test_direct_validation PASSED         [ 90%]
+tests/unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[False] PASSED [ 92%]
+tests/unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[True] PASSED [ 94%]
+tests/unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp PASSED [ 96%]
+tests/unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config0-only supports pre_norm] PASSED [ 98%]
+tests/unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config1-requires final_norm=True] PASSED [100%]
+
+=============================== warnings summary ===============================
+unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True-False]
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True-False]
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 53 passed, 2 warnings in 28.35s ========================

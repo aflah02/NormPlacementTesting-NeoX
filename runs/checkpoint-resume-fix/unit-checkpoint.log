@@ -1,0 +1,30 @@
+/usr/local/lib/python3.10/dist-packages/hypothesis/database.py:57: HypothesisWarning: The database setting is not configured, and the default location is unusable - falling back to an in-memory database for this session.  path='/checkout/.hypothesis/examples'
+  warnings.warn(
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=InMemoryExampleDatabase({})
+rootdir: /checkout/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 95 items / 88 deselected / 7 selected
+Running 7 items in this shard: unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init, unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-final_norm], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-None], unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm], unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm], unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing
+
+tests/unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init PASSED [ 14%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement] PASSED [ 28%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-final_norm] PASSED [ 42%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-None] PASSED [ 57%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm] PASSED [ 71%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing PASSED [100%]
+
+=============================== warnings summary ===============================
+unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_norm_placement.py::test_checkpoint_layout_and_sandwich_depth_init
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 7 passed, 88 deselected, 2 warnings in 13.70s =================

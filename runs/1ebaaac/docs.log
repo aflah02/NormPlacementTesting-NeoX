@@ -1,0 +1,11 @@
+[2026-12-18 22:16:39,885] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-18 22:16:39,905] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+DOC_TYPE norm_placement generated typing.Literal['pre_norm', 'post_norm_outside_residual', 'post_norm_inside_residual', 'sandwich_norm'] committed typing.Literal['pre_norm', 'post_norm_outside_residual', 'post_norm_inside_residual', 'sandwich_norm']
+DOCUMENTED_DEFAULT_AND_DESCRIPTION_MATCH norm_placement
+DOC_TYPE sandwich_norm_depth_init generated Optional committed typing.Optional[dict]
+DOCUMENTED_DEFAULT_AND_DESCRIPTION_MATCH sandwich_norm_depth_init
+DOC_TYPE final_norm generated bool committed bool
+DOCUMENTED_DEFAULT_AND_DESCRIPTION_MATCH final_norm
+CONFIG_REJECTED {'norm_placement': 'sandwich_norm', 'te_mha': True} Sandwich norm, parallel post-norm, and non-default placements with sequence parallelism require native projections; disable te_mha.
+CONFIG_REJECTED {'norm_placement': 'post_norm_inside_residual', 'gpt_j_residual': True, 'te_columnparallel': True} Sandwich norm, parallel post-norm, and non-default placements with sequence parallelism require native projections; disable te_columnparallel.
+CONFIG_REJECTED {'norm_placement': 'post_norm_outside_residual', 'global_num_gpus': 2, 'model_parallel_size': 2, 'sequence_parallel': True, 'moe_num_experts': 2} Non-default norm placements with MoE require sequence_parallel=False when model_parallel_size > 1.

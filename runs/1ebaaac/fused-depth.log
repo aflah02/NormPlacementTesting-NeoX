@@ -1,0 +1,17 @@
+[2026-12-18 22:19:28,175] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+GAIN_GRAD {'attention': 0.5, 'mlp': 0.75} attention_output_layernorm match True native_l2 36.63914489746094 fused_l2 36.63914108276367 fused_nonfinite 0 max_abs_delta 1.9073486328125e-06
+GAIN_GRAD {'attention': 0.5, 'mlp': 0.75} mlp_output_layernorm match True native_l2 31.572280883789062 fused_l2 31.572282791137695 fused_nonfinite 0 max_abs_delta 1.9073486328125e-06
+GAIN_GRAD {'attention': 0.0, 'mlp': 0.75} attention_output_layernorm match False native_l2 37.028568267822266 fused_l2 0.0 fused_nonfinite 0 max_abs_delta 16.925251007080078
+GAIN_GRAD {'attention': 0.0, 'mlp': 0.75} mlp_output_layernorm match True native_l2 30.943744659423828 fused_l2 30.943744659423828 fused_nonfinite 0 max_abs_delta 9.5367431640625e-07
+GAIN_GRAD {'attention': 0.5, 'mlp': 0.0} attention_output_layernorm match True native_l2 35.183624267578125 fused_l2 35.183624267578125 fused_nonfinite 0 max_abs_delta 1.1920928955078125e-06
+GAIN_GRAD {'attention': 0.5, 'mlp': 0.0} mlp_output_layernorm match False native_l2 31.572280883789062 fused_l2 0.0 fused_nonfinite 0 max_abs_delta 9.851460456848145
+GAIN_GRAD {'attention': 0.0, 'mlp': 0.0} attention_output_layernorm match False native_l2 35.183624267578125 fused_l2 0.0 fused_nonfinite 0 max_abs_delta 17.108001708984375
+GAIN_GRAD {'attention': 0.0, 'mlp': 0.0} mlp_output_layernorm match False native_l2 30.943744659423828 fused_l2 0.0 fused_nonfinite 0 max_abs_delta 10.08377456665039
+AFTER_3_STEPS torch.float32 unfused attention_and_mlp_gain_L2 [1.1992380619049072, 1.104233980178833]
+AFTER_3_STEPS torch.float32 fused_default attention_and_mlp_gain_L2 [0.0, 0.0]
+AFTER_3_STEPS torch.float32 fused_save_input attention_and_mlp_gain_L2 [1.1992380619049072, 1.104233980178833]
+AFTER_3_STEPS torch.bfloat16 unfused attention_and_mlp_gain_L2 [1.2000151872634888, 1.103707194328308]
+AFTER_3_STEPS torch.bfloat16 fused_default attention_and_mlp_gain_L2 [0.0, 0.0]
+AFTER_3_STEPS torch.bfloat16 fused_save_input attention_and_mlp_gain_L2 [1.2003259658813477, 1.1039838790893555]

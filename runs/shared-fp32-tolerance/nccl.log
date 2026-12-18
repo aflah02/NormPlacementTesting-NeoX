@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=InMemoryExampleDatabase({})
+rootdir: /checkout/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... /usr/local/lib/python3.10/dist-packages/hypothesis/database.py:57: HypothesisWarning: The database setting is not configured, and the default location is unusable - falling back to an in-memory database for this session.  path='/checkout/.hypothesis/examples'
+  warnings.warn(
+collected 1 item
+Running 1 items in this shard: unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp
+
+tests/unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp PASSED [100%]
+
+=============================== warnings summary ===============================
+unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 2 warnings in 23.22s ========================

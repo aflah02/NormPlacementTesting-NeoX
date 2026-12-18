@@ -1,0 +1,40 @@
+PIPELINE pre_norm final_norm True
+Running 1 items in this shard
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98
+  /tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 34.67s
+PIPELINE post_norm_inside_residual final_norm True
+Running 1 items in this shard
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98
+  /tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 11.74s
+PIPELINE post_norm_outside_residual final_norm False
+Running 1 items in this shard
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98
+  /tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 13.85s
+PIPELINE sandwich_norm final_norm False
+Running 1 items in this shard
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98
+  /tmp/tmpwxc2syx1/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.cpu
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 12.24s

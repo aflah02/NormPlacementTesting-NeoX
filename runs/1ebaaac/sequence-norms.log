@@ -1,0 +1,145 @@
+[2026-12-18 22:11:12,448] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-18 22:11:12,462] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+RATIO base pre_norm layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
+RATIO base pre_norm layernorm block.input_layernorm.bias actual/reference 0.9999999 hooks 1
+RATIO base pre_norm layernorm block.post_attention_layernorm.weight actual/reference 0.9999999 hooks 1
+RATIO base pre_norm layernorm block.post_attention_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO base pre_norm layernorm head.norm.weight actual/reference 2.0000002 hooks 2
+RATIO base pre_norm layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm block.input_layernorm.norm.weight actual/reference 1.9999998 hooks 2
+RATIO base pre_norm te_layernorm block.input_layernorm.norm.bias actual/reference 1.9999998 hooks 2
+RATIO base pre_norm te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO base pre_norm te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+RATIO base pre_norm te_rmsnorm block.input_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO base pre_norm te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO base pre_norm te_rmsnorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+MISMATCHED_PARAMETER_COMPARISONS 11
+[2026-12-18 22:11:50,307] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 82) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 816, in <module>
+    main()
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/checkout/logs/norm_placement_1459_testing/sequence_norms.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-18_22:11:50
+  host      : cfb3e800e800
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 83)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-18_22:11:50
+  host      : cfb3e800e800
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 82)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[2026-12-18 22:11:54,080] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-18 22:11:54,094] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+RATIO head post_norm_inside_residual layernorm block.input_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO head post_norm_inside_residual layernorm block.input_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO head post_norm_inside_residual layernorm block.post_attention_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO head post_norm_inside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000001 hooks 1
+RATIO head post_norm_inside_residual layernorm head.norm.weight actual/reference 2.0000005 hooks 2
+RATIO head post_norm_inside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+RATIO head post_norm_inside_residual te_layernorm block.input_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO head post_norm_inside_residual te_layernorm block.input_layernorm.norm.bias actual/reference 1.9999998 hooks 2
+RATIO head post_norm_inside_residual te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO head post_norm_inside_residual te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000002 hooks 2
+RATIO head post_norm_inside_residual te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO head post_norm_inside_residual te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+RATIO head post_norm_inside_residual te_rmsnorm block.input_layernorm.norm.weight actual/reference 1.9999996 hooks 2
+RATIO head post_norm_inside_residual te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 1.9999995 hooks 2
+RATIO head post_norm_inside_residual te_rmsnorm head.norm.norm.weight actual/reference 4.0000005 hooks 3
+RATIO head post_norm_outside_residual layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
+RATIO head post_norm_outside_residual layernorm block.input_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO head post_norm_outside_residual layernorm block.post_attention_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO head post_norm_outside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000001 hooks 1
+RATIO head post_norm_outside_residual layernorm head.norm.weight actual/reference 1.9999998 hooks 2
+RATIO head post_norm_outside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_layernorm block.input_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_layernorm block.input_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO head post_norm_outside_residual te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO head post_norm_outside_residual te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+RATIO head post_norm_outside_residual te_rmsnorm block.input_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO head post_norm_outside_residual te_rmsnorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO head sandwich_norm rmsnorm block.input_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO head sandwich_norm rmsnorm block.post_attention_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO head sandwich_norm rmsnorm block.attention_output_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO head sandwich_norm rmsnorm block.mlp_output_layernorm.scale actual/reference 0.9999999 hooks 1
+RATIO head sandwich_norm rmsnorm head.norm.scale actual/reference 2.0000000 hooks 2
+MISMATCHED_PARAMETER_COMPARISONS 23
+[2026-12-18 22:12:32,201] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 344) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 816, in <module>
+    main()
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/checkout/logs/norm_placement_1459_testing/sequence_norms.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-18_22:12:32
+  host      : cfb3e800e800
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 345)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-18_22:12:32
+  host      : cfb3e800e800
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 344)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

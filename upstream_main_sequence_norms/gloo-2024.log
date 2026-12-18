@@ -1,0 +1,77 @@
+Revision 8b43196fbd832b797be9f3d88d54481171010507
+/tmp/main/megatron/neox_arguments/arguments.py:1066: SyntaxWarning: assertion is always true, perhaps remove parentheses?
+  assert (
+/tmp/main/megatron/neox_arguments/arguments.py:1075: SyntaxWarning: assertion is always true, perhaps remove parentheses?
+  assert (
+/tmp/main/megatron/neox_arguments/arguments.py:1066: SyntaxWarning: assertion is always true, perhaps remove parentheses?
+  assert (
+/tmp/main/megatron/neox_arguments/arguments.py:1075: SyntaxWarning: assertion is always true, perhaps remove parentheses?
+  assert (
+[2026-12-18 22:48:46,804] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-18 22:48:46,820] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+[2026-12-18 22:48:46,864] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-18 22:48:46,881] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+fatal: not a git repository (or any of the parent directories): .git
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt, or directly from https://github.com/state-spaces/mamba
+fatal: not a git repository (or any of the parent directories): .git
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt, or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+expected [3.0, 3.0], got [6.0, 6.0]
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/tmp/main/repro_norm_grad.py", line 32, in <module>
+  File "/tmp/main/repro_norm_grad.py", line 32, in <module>
+    torch.testing.assert_close(actual, expected)
+      File "/usr/local/lib/python3.10/dist-packages/torch/testing/_comparison.py", line 1520, in assert_close
+torch.testing.assert_close(actual, expected)
+  File "/usr/local/lib/python3.10/dist-packages/torch/testing/_comparison.py", line 1520, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: 3.0 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: 1.0 at index (0,) (up to 1.3e-06 allowed)
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: 3.0 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: 1.0 at index (0,) (up to 1.3e-06 allowed)
+[2026-12-18 22:48:59,457] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 20) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+repro_norm_grad.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-18_22:48:59
+  host      : efa4863ab790
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 21)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-18_22:48:59
+  host      : efa4863ab790
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 20)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

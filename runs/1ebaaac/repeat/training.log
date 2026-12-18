@@ -1,0 +1,8 @@
+{"case": "pre_tp2", "passed": true, "exit": 0, "losses": [10.85584, 10.66611, 10.58086]}
+{"case": "outside_te_tp2", "passed": true, "exit": 0, "losses": [10.85812, 10.6688, 10.64715]}
+{"case": "inside_flash_tp2_sp", "passed": true, "exit": 0, "losses": [10.88465, 10.74734, 10.69044]}
+{"case": "sandwich_flash_tp2_sp", "passed": true, "exit": 0, "losses": [10.85251, 10.66394, 10.62181]}
+{"case": "sandwich_pp2", "passed": true, "exit": 0, "losses": [11.06149, 11.26864, 10.85575]}
+{"case": "inside_moe_tp2", "passed": true, "exit": 0, "losses": [10.85727, 10.88378, 10.7605]}
+{"case": "inside_packed_tp2", "passed": true, "exit": 0, "losses": [10.86563, 10.83198, 10.72231]}
+{"case": "sandwich_1b_tp2", "passed": true, "exit": 0, "losses": [11.34513, 12.20085, 10.82919]}
