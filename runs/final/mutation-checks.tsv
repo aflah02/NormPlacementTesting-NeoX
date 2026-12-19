@@ -1,0 +1,6 @@
+seeded_regression	test	outcome
+Drop outside-residual output normalization	test_norm_placement_forward_backward	detected
+Skip inverse square-root depth scaling	test_sandwich_depth_init_and_restore	detected
+Accept incompatible checkpoint placement	test_checkpoint_norm_settings	detected
+Overwrite the requested attention gain after warning	test_sandwich_gain_warnings	detected
+Omit the replicated row-bias gradient reduction	test_native_norm_placement_tp_and_sp	detected

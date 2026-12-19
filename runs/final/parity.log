@@ -1,11 +1,11 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile parity
-[2026-12-19 08:13:52,492] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
-[2026-12-19 08:13:52,508] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile parity
+[2026-12-19 09:25:35,643] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-19 09:25:35,663] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
 fatal: not a git repository (or any of the parent directories): .git
 No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
-[2026-12-19 08:14:04,175] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
-[2026-12-19 08:14:04,184] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+[2026-12-19 09:25:46,443] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-19 09:25:46,475] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
 fatal: not a git repository (or any of the parent directories): .git
 No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba

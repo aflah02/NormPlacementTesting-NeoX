@@ -1,6 +1,6 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile sequence-norms
-[2026-12-19 08:24:54,578] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
-[2026-12-19 08:24:54,618] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile sequence-norms
+[2026-12-19 09:24:42,940] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 09:24:42,975] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
 df: df: /tmp/.triton/autotune/tmp/.triton/autotune: No such file or directory
 : No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
@@ -111,7 +111,7 @@ FORWARD_MATCH sandwich_norm_outside_residual scalenorm
 FORWARD_MATCH sandwich_norm_outside_residual non_parametric_layernorm
 FORWARD_MATCH sandwich_norm_outside_residual non_parametric_rmsnorm
 MISMATCHED_PARAMETER_COMPARISONS 41
-[2026-12-19 08:25:32,886] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 78) of binary: /usr/bin/python
+[2026-12-19 09:25:21,511] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 78) of binary: /usr/bin/python
 Traceback (most recent call last):
   File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
     return _run_code(code, main_globals, None,
@@ -135,8 +135,8 @@ torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
 ------------------------------------------------------------
 Failures:
 [1]:
-  time      : 2026-12-19_08:25:32
-  host      : 0753add787d9
+  time      : 2026-12-19_09:25:21
+  host      : 17e46142d77e
   rank      : 1 (local_rank: 1)
   exitcode  : 1 (pid: 79)
   error_file: <N/A>
@@ -144,8 +144,8 @@ Failures:
 ------------------------------------------------------------
 Root Cause (first observed failure):
 [0]:
-  time      : 2026-12-19_08:25:32
-  host      : 0753add787d9
+  time      : 2026-12-19_09:25:21
+  host      : 17e46142d77e
   rank      : 0 (local_rank: 0)
   exitcode  : 1 (pid: 78)
   error_file: <N/A>

@@ -1,0 +1,8 @@
+production_file	previous_lines_covered	lines_covered	changed_executable_lines	previous_branch_outcomes_covered	branch_outcomes_covered	changed_branch_outcomes
+megatron/checkpointing.py	2	2	2	2	2	2
+megatron/model/gpt2_model.py	4	4	4	2	2	2
+megatron/model/transformer.py	54	54	54	36	36	36
+megatron/mpu/mappings.py	2	2	2	0	0	0
+megatron/neox_arguments/arguments.py	45	47	47	47	49	49
+megatron/neox_arguments/neox_args.py	6	6	6	0	0	0
+tools/ckpts/convert_neox_to_hf.py	4	4	4	3	4	4

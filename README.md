@@ -1,6 +1,14 @@
 # GPT-NeoX normalization placement testing
 
-The feature suite ran on GPT-NeoX `94ad38b506c112b6e172680b3279e871fda6dc41`. The selected CPU suite passed all **214 tests**, and the norm-placement module passed all **82 tests** on the two-H100 host. In two runs of the 12-configuration training matrix, **11 configurations completed both runs**. The remaining configuration reproduced the fused final RMSNorm gather failure tracked in upstream issue #1653. [Feature revision](https://github.com/aflah02/gpt-neox/commit/94ad38b506c112b6e172680b3279e871fda6dc41) · [Pull request](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Upstream issue #1653](https://github.com/EleutherAI/gpt-neox/issues/1653) · [Raw results](runs/final/)
+The feature suite ran on GPT-NeoX `84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db`. The selected CPU suite passed all **197 tests**, and the norm-placement module passed all **65 tests** on the two-H100 host. In two runs of the 12-configuration training matrix, **11 configurations completed both runs**. The remaining configuration reproduced the fused final RMSNorm gather failure tracked in upstream issue #1653. [Feature revision](https://github.com/aflah02/gpt-neox/commit/84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db) · [Pull request](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Upstream issue #1653](https://github.com/EleutherAI/gpt-neox/issues/1653) · [Raw results](runs/final/)
+
+## Unit test coverage
+
+The norm-placement module has 65 pytest cases, down from 82. Its reference equations still check forward outputs, input gradients and parameter gradients for all five placements, including all five native normalization families under each sandwich layout. The two-rank test exercises eight placement, residual and sharding combinations in one launch. The suite also checks strict checkpoint loading, cache and packed pipeline metadata, configuration warnings and Hugging Face export.
+
+On CPU/Gloo, coverage.py 7.6.0 measured **119 of 119 changed executable lines** and **93 of 93 branch outcomes originating on changed lines** across the seven production Python files in the PR. The previous suite covered 117 lines and 90 outcomes. Both measurements combine the pytest process and its two spawned ranks and count changes against upstream main at `f75b29d`. The added checks exercise a non-boolean final-norm flag at layer construction, depth initialization with zero layers, and successful export with explicit pre-norm settings. [Coverage by file](runs/final/unit-coverage.tsv) · [Raw branch coverage (gzip)](runs/final/unit-coverage.json.gz)
+
+Five independent changes in disposable checkouts made the corresponding tests fail, including a missing row-bias gradient reduction and a warning that silently rewrote a gain. [Regression checks](runs/final/mutation-checks.tsv)
 
 ## Fused final RMSNorm and sequence parallelism
 
@@ -19,7 +27,7 @@ Each control changed one setting in that configuration. [Control configurations 
 | Replace FlashAttention with global attention | Same backward error before update 1 |
 | Use `sandwich_norm_inside_residual` | Same backward error before update 1 |
 
-The logits layer gathers the final norm output along sequence dimension 1. That gather uses its input as one of the collective’s output buffers. A standalone two-rank BF16 probe measured the tensor version change from 0 to 1, then reproduced the exception in fused RMSNorm backward. Gathering along dimension 0, passing a clone, using native RMSNorm, and configuring the fused kernel to save its input each allowed backward to finish with finite, nonzero gradients. [Minimal probe](fused_gather.py) · [Five measured cases](runs/final/fused-gather.log) · [Gather implementation](https://github.com/aflah02/gpt-neox/blob/94ad38b506c112b6e172680b3279e871fda6dc41/megatron/mpu/mappings.py#L248)
+The logits layer gathers the final norm output along sequence dimension 1. That gather uses its input as one of the collective’s output buffers. A standalone two-rank BF16 probe measured the tensor version change from 0 to 1, then reproduced the exception in fused RMSNorm backward. Gathering along dimension 0, passing a clone, using native RMSNorm, and configuring the fused kernel to save its input each allowed backward to finish with finite, nonzero gradients. [Minimal probe](fused_gather.py) · [Five measured cases](runs/final/fused-gather.log) · [Gather implementation](https://github.com/aflah02/gpt-neox/blob/84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db/megatron/mpu/mappings.py#L248)
 
 ## Training matrix
 
@@ -38,7 +46,7 @@ Each configuration ran twice through `deepy.py train.py` on WikiText-2 with BF16
 | Outside sandwich parameter-free LayerNorm, final norm disabled, PP=2 | 10.85227 | 10.85227 |
 | Inside post-norm, two experts, Sinkhorn routing, TP=2 | 10.76050 | 10.76050 |
 | Inside post-norm, packed-document masking, FlashAttention GQA, TP=2 | 10.72231 | 10.72231 |
-| 909M inside sandwich RMSNorm, positive depth gains, FlashAttention, TP=2 | 10.81464 | 10.80131 |
+| 909M inside sandwich RMSNorm, positive depth gains, FlashAttention, TP=2 | 10.81492 | 10.81082 |
 
 ## Checkpoints, inference and export
 
@@ -55,7 +63,7 @@ For `sandwich_norm_outside_residual`, zeroing either output gain made a bias-fre
 
 ## Distributed gradients
 
-The two-rank tensor- and sequence-parallel test compares outputs, input gradients and parameter gradients against an unsharded layer over 11 configurations. CPU/Gloo and GPU/NCCL both passed with the same FP32 tolerances (`rtol=2e-4`, `atol=4e-5`). On CPU the worst error used 66.2% of its allowed tolerance across 158 tensor comparisons per rank. Disabling norm-gradient synchronization in a negative control made both ranks fail on `input_layernorm.weight.grad`, with absolute differences of 0.13 and 0.35. The default pre-norm block also matched the upstream reference bit-for-bit in six configurations across all state tensors, outputs and gradients. [CPU suite](runs/final/cpu.log) · [GPU module](runs/final/norm-placement-gpu.log) · [NCCL test](runs/final/nccl.log) · [FP32, FP64 and missing-sync controls](runs/final/cpu-diagnostic.log) · [Default parity](runs/final/parity.log)
+The two-rank tensor- and sequence-parallel test compares outputs, input gradients and parameter gradients against an unsharded layer over eight configurations. CPU/Gloo and GPU/NCCL both passed with the same FP32 tolerances (`rtol=2e-4`, `atol=4e-5`). On CPU the worst error used 66.2% of its allowed tolerance across 112 tensor comparisons per rank. Disabling norm-gradient synchronization in a negative control made both ranks fail on `input_layernorm.weight.grad`, with absolute differences of 0.13 and 0.35. The default pre-norm block also matched the upstream reference bit-for-bit in six configurations across all state tensors, outputs and gradients. [CPU suite](runs/final/cpu.log) · [GPU module](runs/final/norm-placement-gpu.log) · [NCCL test](runs/final/nccl.log) · [FP32, FP64 and missing-sync controls](runs/final/cpu-diagnostic.log) · [Default parity](runs/final/parity.log)
 
 The separate wrapped-norm bug tracked in issue #1651 also reproduced. All 19 placement/norm pairs matched forward outputs, while 41 rank-zero parameter-gradient comparisons showed extra reductions. Native trainable norms inside sandwich blocks matched their references. A wrapped final native norm received 2× gradients. Transformer Engine block norms received 2× gradients and their wrapped final norms received 4×. In the two-token Gloo example, the expected bias gradient was `[3, 3]` and the measured value was `[6, 6]`. [Upstream issue](https://github.com/EleutherAI/gpt-neox/issues/1651) · [NCCL measurements](runs/final/sequence-norms.log) · [Gloo reproduction](runs/final/wrapped-norm-gloo.log)
 
@@ -65,7 +73,7 @@ Place this testing repository at `logs/norm_placement_1459_testing` in the GPT-N
 
 ```bash
 git fetch https://github.com/aflah02/gpt-neox.git feature/norm-placement-1459
-git switch --detach 94ad38b506c112b6e172680b3279e871fda6dc41
+git switch --detach 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db
 git fetch https://github.com/EleutherAI/gpt-neox.git main:refs/remotes/upstream/main
 git clone https://github.com/aflah02/NormPlacementTesting-NeoX.git logs/norm_placement_1459_testing
 ```
@@ -79,3 +87,5 @@ bash "$suite/reproduce.sh" "$PWD/$suite/runs/reproduction"
 ```
 
 The full runner continues through every profile, both training passes and all six controls. It returns nonzero when a probe or training job fails. To run one profile, use `RESULTS=/tmp/norm-results bash "$suite/run.sh" checkpoint`. To reproduce the training failure alone, replace `checkpoint` with `training sandwich_outside_flash_tp2_sp`. [Full runner](reproduce.sh) · [Training result checks](summarize_training.py)
+
+To repeat the unit coverage measurement on CPU, set `branch = True`, `parallel = True` and `concurrency = multiprocessing` in the `[run]` section of a coverage.py configuration. Run `coverage run -m pytest -c tests/pytest.ini -q tests/unit/test_norm_placement.py`, then `coverage combine` and `coverage json`. In the seven production files listed in the coverage table, count executable lines and branch outcomes whose starting line appears on the added side of `git diff --unified=0 f75b29d...HEAD`.

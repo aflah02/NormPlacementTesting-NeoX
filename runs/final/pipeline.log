@@ -1,51 +1,51 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile pipeline
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile pipeline
 PIPELINE pre_norm final_norm True
 Running 1 items in this shard
 .                                                                        [100%]
 =============================== warnings summary ===============================
-../tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98
-  /tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+../tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98
+  /tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.cpu
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 30.75s
+1 passed, 1 warning in 31.63s
 PIPELINE post_norm_inside_residual final_norm True
 Running 1 items in this shard
 .                                                                        [100%]
 =============================== warnings summary ===============================
-../tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98
-  /tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+../tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98
+  /tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.cpu
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 11.50s
+1 passed, 1 warning in 12.75s
 PIPELINE post_norm_outside_residual final_norm False
 Running 1 items in this shard
 .                                                                        [100%]
 =============================== warnings summary ===============================
-../tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98
-  /tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+../tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98
+  /tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.cpu
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 11.78s
+1 passed, 1 warning in 11.05s
 PIPELINE sandwich_norm_inside_residual final_norm False
 Running 1 items in this shard
 .                                                                        [100%]
 =============================== warnings summary ===============================
-../tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98
-  /tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+../tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98
+  /tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.cpu
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 11.35s
+1 passed, 1 warning in 12.26s
 PIPELINE sandwich_norm_outside_residual final_norm False
 Running 1 items in this shard
 .                                                                        [100%]
 =============================== warnings summary ===============================
-../tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98
-  /tmp/tmp4v1xp_hu/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+../tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98
+  /tmp/tmpka_m76zg/test_pipeline_roundtrip.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.cpu - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.cpu
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 11.31s
+1 passed, 1 warning in 11.91s

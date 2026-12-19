@@ -1,6 +1,6 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile docs
-[2026-12-19 08:11:37,185] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
-[2026-12-19 08:11:37,205] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile docs
+[2026-12-19 09:25:56,807] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-19 09:25:56,826] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
 DOC_TYPE norm_placement generated typing.Literal['pre_norm', 'post_norm_outside_residual', 'post_norm_inside_residual', 'sandwich_norm_inside_residual', 'sandwich_norm_outside_residual'] committed typing.Literal['pre_norm', 'post_norm_outside_residual', 'post_norm_inside_residual', 'sandwich_norm_inside_residual', 'sandwich_norm_outside_residual']
 DOCUMENTED_DEFAULT_AND_DESCRIPTION_MATCH norm_placement
 DOC_TYPE sandwich_norm_depth_init generated Optional committed typing.Optional[dict]

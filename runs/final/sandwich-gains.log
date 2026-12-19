@@ -1,5 +1,5 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile sandwich-gains
-[2026-12-19 08:28:15,587] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile sandwich-gains
+[2026-12-19 09:23:23,488] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
 df: /tmp/.triton/autotune: No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
 Running 9 items in this shard
@@ -31,4 +31,4 @@ sandwich_norm_outside_residual attention=1 mlp=1 fused=True step=3 max_output=2.
 sandwich_norm_inside_residual attention=0 mlp=0 fused=False step=2 max_output=3.64923 tensors_with_nonzero_grad=16 max_grad=9.22015
 sandwich_norm_inside_residual attention=0 mlp=0 fused=False step=3 max_output=3.64952 tensors_with_nonzero_grad=16 max_grad=9.22003
 .
-9 passed in 13.87s
+9 passed in 15.07s

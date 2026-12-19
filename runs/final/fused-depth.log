@@ -1,5 +1,5 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile fused-depth
-[2026-12-19 08:24:53,718] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile fused-depth
+[2026-12-19 09:25:25,894] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
 df: /tmp/.triton/autotune: No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
 GAIN_GRAD {'attention': 0.5, 'mlp': 0.75} attention_output_layernorm match True native_l2 36.63914489746094 fused_l2 36.63914108276367 fused_nonfinite 0 max_abs_delta 1.9073486328125e-06

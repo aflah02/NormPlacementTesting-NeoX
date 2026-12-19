@@ -1,4 +1,4 @@
-GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile training
+GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile training
 {"case": "pre_tp2", "passed": true, "exit": 0, "losses": [10.85584, 10.66611, 10.58086]}
 {"case": "outside_te_tp2", "passed": true, "exit": 0, "losses": [10.85812, 10.6688, 10.64715]}
 {"case": "inside_flash_tp2_sp", "passed": true, "exit": 0, "losses": [10.88465, 10.74734, 10.69044]}
@@ -10,4 +10,4 @@ GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile training
 {"case": "sandwich_outside_param_free_pp2", "passed": true, "exit": 0, "losses": [10.83503, 10.86506, 10.85227]}
 {"case": "inside_moe_tp2", "passed": true, "exit": 0, "losses": [10.85727, 10.88378, 10.7605]}
 {"case": "inside_packed_tp2", "passed": true, "exit": 0, "losses": [10.86563, 10.83198, 10.72231]}
-{"case": "sandwich_1b_tp2", "passed": true, "exit": 0, "losses": [11.34513, 12.22251, 10.81464]}
+{"case": "sandwich_1b_tp2", "passed": true, "exit": 0, "losses": [11.34513, 12.23454, 10.81492]}
