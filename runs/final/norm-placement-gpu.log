@@ -103,4 +103,4 @@ unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layer
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 82 passed, 2 warnings in 22.53s ========================
+======================= 82 passed, 2 warnings in 23.35s ========================

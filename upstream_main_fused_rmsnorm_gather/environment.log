@@ -1,0 +1,2 @@
+[2026-12-19 08:56:01,178] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+3.10.12 2.3.0a0+ebedce2 12.3 ['NVIDIA H100 PCIe', 'NVIDIA H100 PCIe'] {'deepspeed': '0.16.5+0c91f204', 'apex': '0.1', 'flash-attn': '2.5.6'} /tmp/neox-main/megatron/__init__.py

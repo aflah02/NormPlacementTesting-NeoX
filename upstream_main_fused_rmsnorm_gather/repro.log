@@ -1,0 +1,71 @@
+EleutherAI/gpt-neox f75b29dcea221f8a79f10efcf2902442a2882056 | repro
+[2026-12-19 08:56:14,510] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 08:56:14,512] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+final RMSNorm output version: 0 -> 1
+Traceback (most recent call last):
+  File "/evidence/repro.py", line 24, in <module>
+    logits.float().square().mean().backward()
+  File "/usr/local/lib/python3.10/dist-packages/torch/_tensor.py", line 522, in backward
+    torch.autograd.backward(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/__init__.py", line 267, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/graph.py", line 681, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/function.py", line 289, in apply
+    return user_fn(self, *args)
+  File "/usr/local/lib/python3.10/dist-packages/apex/normalization/fused_layer_norm.py", line 85, in backward
+    Traceback (most recent call last):
+input_or_output, weight_, invvar = ctx.saved_tensors  File "/evidence/repro.py", line 24, in <module>
+
+    logits.float().square().mean().backward()RuntimeError
+  File "/usr/local/lib/python3.10/dist-packages/torch/_tensor.py", line 522, in backward
+:     one of the variables needed for gradient computation has been modified by an inplace operation: [CUDABFloat16Type [2, 8, 64]], which is output 0 of FusedRMSNormAffineFunctionBackward, is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True).torch.autograd.backward(
+
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/__init__.py", line 267, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/graph.py", line 681, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/function.py", line 289, in apply
+    return user_fn(self, *args)
+  File "/usr/local/lib/python3.10/dist-packages/apex/normalization/fused_layer_norm.py", line 85, in backward
+    input_or_output, weight_, invvar = ctx.saved_tensors
+RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [CUDABFloat16Type [2, 8, 64]], which is output 0 of FusedRMSNormAffineFunctionBackward, is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True).
+[2026-12-19 08:56:28,019] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 124) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/evidence/repro.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-19_08:56:28
+  host      : 8838d19d4c6e
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 125)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_08:56:28
+  host      : 8838d19d4c6e
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 124)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

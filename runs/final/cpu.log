@@ -247,4 +247,4 @@ neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_
     logging.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 214 passed, 9 warnings in 56.81s =======================
+================== 214 passed, 9 warnings in 61.17s (0:01:01) ==================
