@@ -18,7 +18,8 @@ DATA = REPO / "logs/inter_document_attention_1b_smoke/data"
 MOE = REPO / "logs/weight_decay_exclude_testing/moe_packages"
 OUTSIDE = "post_norm_outside_residual"
 INSIDE = "post_norm_inside_residual"
-SANDWICH = "sandwich_norm"
+SANDWICH_INSIDE = "sandwich_norm_inside_residual"
+SANDWICH_OUTSIDE = "sandwich_norm_outside_residual"
 FLASH = [[["flash"], "all"]]
 
 CASES = {
@@ -27,22 +28,41 @@ CASES = {
                            te_rowparallel=True, te_columnparallel=True),
     "inside_flash_tp2_sp": dict(norm_placement=INSIDE, gpt_j_residual=True,
                                 attention_config=FLASH, sequence_parallel=True),
-    "sandwich_flash_tp2_sp": dict(norm_placement=SANDWICH, norm="rmsnorm",
+    "sandwich_flash_tp2_sp": dict(norm_placement=SANDWICH_INSIDE, norm="rmsnorm",
                                   gpt_j_residual=True, gpt_j_tied=True,
                                   attention_config=FLASH, sequence_parallel=True,
                                   sandwich_norm_depth_init={"attention": 0.5, "mlp": 0.75}),
-    "sandwich_pp2": dict(norm_placement=SANDWICH, final_norm=False,
+    "sandwich_pp2": dict(norm_placement=SANDWICH_INSIDE, final_norm=False,
                          pipe_parallel_size=2, model_parallel_size=1, num_layers=4),
+    "sandwich_inside_param_free_tp2": dict(norm_placement=SANDWICH_INSIDE,
+                                          norm="non_parametric_rmsnorm", final_norm=False),
+    "sandwich_outside_flash_tp2_sp": dict(norm_placement=SANDWICH_OUTSIDE, norm="rmsnorm",
+                                          rmsnorm_fusion=True, attention_config=FLASH,
+                                          sequence_parallel=True,
+                                          sandwich_norm_depth_init={"attention": 0.5, "mlp": 0.75}),
+    "sandwich_outside_scalenorm_tp2": dict(norm_placement=SANDWICH_OUTSIDE, norm="scalenorm"),
+    "sandwich_outside_param_free_pp2": dict(norm_placement=SANDWICH_OUTSIDE,
+                                            norm="non_parametric_layernorm", final_norm=False,
+                                            pipe_parallel_size=2, model_parallel_size=1, num_layers=4),
     "inside_moe_tp2": dict(norm_placement=INSIDE, gpt_j_residual=True,
                            moe_num_experts=2, moe_top_k=1, moe_router_type="sinkhorn",
                            use_bias_in_mlp=False, activation="swiglu"),
     "inside_packed_tp2": dict(norm_placement=INSIDE, attention_config=FLASH, pipe_parallel_size=0,
                               inter_document_attention_masking=True, num_kv_heads=2),
-    "sandwich_1b_tp2": dict(norm_placement=SANDWICH, norm="rmsnorm",
+    "sandwich_1b_tp2": dict(norm_placement=SANDWICH_INSIDE, norm="rmsnorm",
                             sandwich_norm_depth_init={"attention": 0.5, "mlp": 0.75},
                             attention_config=FLASH, num_layers=16, hidden_size=2048,
                             num_attention_heads=16, seq_length=512, max_position_embeddings=512,
                             train_micro_batch_size_per_gpu=1),
+}
+OUTSIDE_FUSED = CASES["sandwich_outside_flash_tp2_sp"]
+CONTROLS = {
+    "outside_unfused": OUTSIDE_FUSED | dict(rmsnorm_fusion=False),
+    "outside_no_sp": OUTSIDE_FUSED | dict(sequence_parallel=False),
+    "outside_no_checkpoint": OUTSIDE_FUSED | dict(checkpoint_activations=False),
+    "outside_no_final_norm": OUTSIDE_FUSED | dict(final_norm=False),
+    "outside_global_attention": OUTSIDE_FUSED | dict(attention_config=[[["global"], "all"]]),
+    "inside_fused": OUTSIDE_FUSED | dict(norm_placement=SANDWICH_INSIDE),
 }
 STEP = re.compile(r"iteration\s+(\d+)/\s*(\d+)\s*\|.*?lm_loss:\s*(\S+)\s*\|"
                   r"\s*number of skipped iterations:\s*(\d+)\s*\|\s*number of nan iterations:\s*(\d+)")
@@ -79,7 +99,7 @@ def run(results, names):
                    GIT_DIR=str(REPO / ".git"), GIT_WORK_TREE=str(REPO),
                    GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="safe.directory", GIT_CONFIG_VALUE_0="*")
         for name in names:
-            config = base | CASES[name]
+            config = base | (CASES | CONTROLS)[name]
             path = results / f"train-{name}.yml"
             path.write_text(yaml.safe_dump(config))
             log = results / f"train-{name}.log"
@@ -101,4 +121,5 @@ if __name__ == "__main__":
     parser.add_argument("results", type=Path)
     parser.add_argument("cases", nargs="*")
     args = parser.parse_args()
-    sys.exit(run(args.results, args.cases or CASES))
+    names = CONTROLS if args.cases == ["controls"] else (args.cases or CASES)
+    sys.exit(run(args.results, names))

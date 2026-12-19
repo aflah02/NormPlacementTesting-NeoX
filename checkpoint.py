@@ -25,12 +25,18 @@ BASE = dict(global_num_gpus=1, model_parallel_size=1, pipe_parallel_size=0,
             init_method="normal", output_layer_init_method="normal",
             attention_dropout=0.0, hidden_dropout=0.0, tokenizer_type="CharLevelTokenizer",
             no_load_rng=True, no_save_rng=True)
+SANDWICH_INSIDE = "sandwich_norm_inside_residual"
+SANDWICH_OUTSIDE = "sandwich_norm_outside_residual"
 CASES = {
     "placement": (dict(norm="layernorm", norm_placement="post_norm_inside_residual"),
                   [dict(norm="layernorm"), dict(norm="layernorm", norm_placement="post_norm_outside_residual")]),
     "final": (dict(norm="non_parametric_rmsnorm", final_norm=False), [dict(norm="non_parametric_rmsnorm")]),
-    "sandwich": (dict(norm="rmsnorm", norm_placement="sandwich_norm", final_norm=False,
-                      sandwich_norm_depth_init={"attention": 0.0, "mlp": 0.75}), []),
+    "sandwich_inside": (dict(norm="rmsnorm", norm_placement=SANDWICH_INSIDE, final_norm=False,
+                             sandwich_norm_depth_init={"attention": 0.0, "mlp": 0.75}),
+                        [dict(norm="rmsnorm", norm_placement=SANDWICH_OUTSIDE, final_norm=False)]),
+    "sandwich_outside": (dict(norm="rmsnorm", norm_placement=SANDWICH_OUTSIDE, final_norm=False,
+                              sandwich_norm_depth_init={"attention": 0.5, "mlp": 0.75}),
+                         [dict(norm="rmsnorm", norm_placement=SANDWICH_INSIDE, final_norm=False)]),
 }
 
 def build(topology, overrides):
@@ -64,15 +70,18 @@ def exercise(root, topology):
             expected = engine.module(batch)
         save_ds_checkpoint(2, engine, args)
         source = Path(args.save) / "global_step2"
-        meta = torch.load(source / "mp_rank_00_model_states.pt", map_location="cpu", weights_only=False)
+        state_path = source / "mp_rank_00_model_states.pt"
+        meta = torch.load(state_path, map_location="cpu", weights_only=False)
+        assert meta["args"]["norm_placement"] == args.norm_placement
         print("META", case, "args", sorted(meta["args"]), "attention_norms", meta.get("attention_norms"), flush=True)
         for overrides in [settings, *changes]:
             resumed, restored = build(topology, overrides)
             resumed.load = args.save
             try:
                 step = load_checkpoint(resumed, restored, None, None, iteration=2)
-            except (AssertionError, ValueError, RuntimeError) as exc:
-                if overrides == settings:
+            except AssertionError as exc:
+                field = "final_norm" if case == "final" else "norm_placement"
+                if overrides == settings or not str(exc).startswith(f"{field} value from checkpoint"):
                     raise
                 print("REJECTED", case, overrides, str(exc), flush=True)
                 continue
@@ -94,8 +103,22 @@ def exercise(root, topology):
             else:
                 assert delta > 1e-4, "change was too small to demonstrate the mismatch"
                 defects += 1
+        if args.norm_placement == SANDWICH_INSIDE:
+            # Reproduce the field written by the earlier, unsplit PR revision.
+            meta["args"]["norm_placement"] = "sandwich_norm"
+            torch.save(meta, state_path)
+            for placement in (SANDWICH_INSIDE, SANDWICH_OUTSIDE):
+                resumed, restored = build(topology, dict(norm="rmsnorm", norm_placement=placement, final_norm=False))
+                resumed.load = args.save
+                try:
+                    load_checkpoint(resumed, restored, None, None, iteration=2)
+                except AssertionError as exc:
+                    assert str(exc).startswith("norm_placement value from checkpoint (sandwich_norm)")
+                    print("REJECTED old sandwich_norm metadata for", placement, flush=True)
+                else:
+                    raise AssertionError(f"accepted old sandwich_norm metadata for {placement}")
     for arch in ["neox", "llama", "mistral"]:
-        for overrides in [dict(norm_placement=p) for p in ("post_norm_inside_residual", "post_norm_outside_residual", "sandwich_norm")] + [dict(final_norm=False)]:
+        for overrides in [dict(norm_placement=p) for p in ("post_norm_inside_residual", "post_norm_outside_residual", SANDWICH_INSIDE, SANDWICH_OUTSIDE)] + [dict(final_norm=False)]:
             settings = BASE | dict(norm="layernorm" if arch == "neox" else "rmsnorm") | overrides
             config = root / "export.yml"
             config.write_text(yaml.safe_dump(settings))

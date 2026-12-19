@@ -1,0 +1,69 @@
+GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile wrapped-norm-gloo
+[2026-12-19 08:17:11,314] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-19 08:17:11,334] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+[2026-12-19 08:17:11,352] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-19 08:17:11,364] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[W ProcessGroupGloo.cpp:721] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[W ProcessGroupGloo.cpp:721] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+> initializing model parallel with size 2
+expected [3.0, 3.0], got [6.0, 6.0]
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/tmp/repro_norm_grad.py", line 32, in <module>
+  File "/tmp/repro_norm_grad.py", line 32, in <module>
+        torch.testing.assert_close(actual, expected)torch.testing.assert_close(actual, expected)
+
+  File "/usr/local/lib/python3.10/dist-packages/torch/testing/_comparison.py", line 1520, in assert_close
+  File "/usr/local/lib/python3.10/dist-packages/torch/testing/_comparison.py", line 1520, in assert_close
+        raise error_metas[0].to_error(msg)raise error_metas[0].to_error(msg)
+
+AssertionErrorAssertionError: : Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: 3.0 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: 1.0 at index (0,) (up to 1.3e-06 allowed)Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: 3.0 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: 1.0 at index (0,) (up to 1.3e-06 allowed)
+
+[2026-12-19 08:17:24,554] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 16) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/tmp/repro_norm_grad.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-19_08:17:24
+  host      : 9987fcc6cb7f
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 17)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_08:17:24
+  host      : 9987fcc6cb7f
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 16)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

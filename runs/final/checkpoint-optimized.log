@@ -1,0 +1,51 @@
+GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile checkpoint-optimized
+/usr/local/lib/python3.10/dist-packages/hypothesis/database.py:57: HypothesisWarning: The database setting is not configured, and the default location is unusable - falling back to an in-memory database for this session.  path='/checkout/.hypothesis/examples'
+  warnings.warn(
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=InMemoryExampleDatabase({})
+rootdir: /checkout/tests
+configfile: pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 82 items / 76 deselected / 6 selected
+Running 6 items in this shard: unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-final_norm], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings3-resume_settings3-None], unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_inside_residual], unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_outside_residual]
+
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement] PASSED [ 16%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-norm_placement] PASSED [ 33%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-final_norm] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings3-resume_settings3-None] PASSED [ 66%]
+tests/unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_inside_residual] PASSED [ 83%]
+tests/unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_outside_residual] PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py:1224
+  /usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py:1224: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)
+  
+    self._warn_about_missing_assertion(mode)
+
+../usr/local/lib/python3.10/dist-packages/apex/transformer/tensor_parallel/cross_entropy.py:78
+  /usr/local/lib/python3.10/dist-packages/apex/transformer/tensor_parallel/cross_entropy.py:78: DeprecationWarning: invalid escape sequence '\s'
+    """
+
+../usr/local/lib/python3.10/dist-packages/apex/transformer/pipeline_parallel/schedules/fwd_bwd_pipelining_with_interleaving.py:49
+  /usr/local/lib/python3.10/dist-packages/apex/transformer/pipeline_parallel/schedules/fwd_bwd_pipelining_with_interleaving.py:49: DeprecationWarning: invalid escape sequence '\_'
+    """Run interleaved 1F1B schedule with communication between pipeline stages as needed.
+
+../usr/local/lib/python3.10/dist-packages/apex/transformer/pipeline_parallel/schedules/fwd_bwd_pipelining_without_interleaving.py:261
+  /usr/local/lib/python3.10/dist-packages/apex/transformer/pipeline_parallel/schedules/fwd_bwd_pipelining_without_interleaving.py:261: DeprecationWarning: invalid escape sequence '\_'
+    """Run non-interleaved 1F1B schedule, with communication between pipeline stages.
+
+../usr/local/lib/python3.10/dist-packages/einops/einops.py:827
+  /usr/local/lib/python3.10/dist-packages/einops/einops.py:827: DeprecationWarning: invalid escape sequence '\s'
+    """
+
+unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement]
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement]
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 6 passed, 76 deselected, 7 warnings in 15.66s =================

@@ -1,0 +1,7 @@
+case	status	exit	parameters	workers_exited	completed_updates	step_1_loss	step_2_loss	step_3_loss	skipped_iterations	nan_iterations
+outside_unfused	pass	0	6853632	2	3	10.84912	10.75039	10.77193	0	0
+outside_no_sp	pass	0	6853632	2	3	10.84917	10.75813	10.76283	0	0
+outside_no_checkpoint	FAIL	1	6853632	0	0					
+outside_no_final_norm	pass	0	6853376	2	3	10.83299	10.77837	10.79071	0	0
+outside_global_attention	FAIL	1	6853632	0	0					
+inside_fused	FAIL	1	6853632	0	0					

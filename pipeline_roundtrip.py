@@ -1,4 +1,4 @@
-"""Run the repository's strict two-stage checkpoint round trip on four layouts."""
+"""Run the repository's strict two-stage checkpoint round trip on five layouts."""
 from pathlib import Path
 import os
 import subprocess
@@ -15,7 +15,8 @@ with TemporaryDirectory() as tmp:
     test = Path(tmp) / "test_pipeline_roundtrip.py"
     test.write_text(variant)
     cases = [("pre_norm", True), ("post_norm_inside_residual", True),
-             ("post_norm_outside_residual", False), ("sandwich_norm", False)]
+             ("post_norm_outside_residual", False), ("sandwich_norm_inside_residual", False),
+             ("sandwich_norm_outside_residual", False)]
     for placement, final in cases:
         print("PIPELINE", placement, "final_norm", final, flush=True)
         env = dict(os.environ, PROBE_PLACEMENT=placement, PROBE_FINAL=str(int(final)),

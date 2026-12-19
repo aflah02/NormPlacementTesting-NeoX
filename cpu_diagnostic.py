@@ -1,40 +1,69 @@
-"""Repeat the upstream distributed test with per-tensor error reporting."""
+"""Measure the distributed test's error budget and verify it detects a missing reduction."""
+import inspect
 import os
 from pathlib import Path
-import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-review_commit = "1ebaaac093c9dec40bf2b35de97fcd029430f849"
-source = subprocess.check_output(
-    ["git", "show", f"{review_commit}:tests/unit/test_norm_placement.py"], text=True
-)
-start = source.index("                def check(actual, expected):")
-end = source.index("                reference_params =", start)
-source = source[:start] + '''                def check(actual, expected, name):
-                    absolute = (actual - expected).abs()
-                    limit = 2e-5 + 2e-4 * expected.abs()
-                    violations = absolute > limit
-                    if violations.any():
-                        index = (absolute / limit).argmax()
-                        print("VIOLATION", placement, "parallel", parallel, "sp", sequence_parallel,
-                              "rank", rank, name, "n", int(violations.sum()), "actual", float(actual.flatten()[index]),
-                              "reference", float(expected.flatten()[index]), "abs", float(absolute.flatten()[index]),
-                              "allowed", float(limit.flatten()[index]), flush=True)
+import torch
 
-                check(output, local_sequence(expected), "output")
-                check(local_x.grad, local_sequence(full_x.grad), "input.grad")
-''' + source[end:]
-source = source.replace("check(param.grad, ref_grad)", "check(param.grad, ref_grad, name)")
-with TemporaryDirectory() as tmp:
-    for precision in ("fp32", "fp64"):
-        print("PRECISION", precision, flush=True)
-        variant = source
-        if precision == "fp64":
-            variant = variant.replace(").to(device)\n                    mark_norms", ").to(device).double()\n                    mark_norms")
-            variant = variant.replace(".view(4, 1, 8)", ".view(4, 1, 8).double()")
-        path = Path(tmp) / f"test_diagnostic_{precision}.py"
-        path.write_text(variant)
-        subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-qs",
-                        f"{path}::test_native_norm_placement_tp_and_sp"],
-                       check=True, env=dict(os.environ, PYTHONPATH=f"{tmp}:{Path.cwd()}"))
+from tests.unit.test_norm_placement import _run_distributed_norm_placement
+from tests.unit.test_qk_layernorm import _spawn_two_ranks
+
+
+def measure(rank, world_size, store_path):
+    precision = os.environ["NORM_DIAGNOSTIC_PRECISION"]
+    if precision == "fp64":
+        from norm_placement_fp64 import _run_distributed_norm_placement as worker
+    else:
+        worker = _run_distributed_norm_placement
+
+    worst = 0.0
+    name = ""
+    count = 0
+    assert_close = torch.testing.assert_close
+
+    def compare(actual, expected, **options):
+        nonlocal worst, name, count
+        limit = options["atol"] + options["rtol"] * expected.abs()
+        ratio = float(((actual - expected).abs() / limit).max())
+        count += 1
+        if ratio > worst:
+            worst, name = ratio, options["msg"]("").strip()
+        assert_close(actual, expected, **options)
+
+    with patch.object(torch.testing, "assert_close", compare):
+        worker(rank, world_size, store_path)
+    print(f"{precision} rank={rank} tensors={count} max_error_over_limit={worst:.6g} {name}", flush=True)
+
+
+def missing_sync(rank, world_size, store_path):
+    with patch("megatron.model.utils.mark_norms_for_sequence_parallel_grad_sync"):
+        try:
+            _run_distributed_norm_placement(rank, world_size, store_path)
+        except AssertionError as exc:
+            message = str(exc)
+            if "layernorm.weight.grad" not in message or "sequence_parallel=True" not in message:
+                raise
+            print(f"DETECTED_MISSING_SYNC rank={rank} {message}", flush=True)
+        else:
+            raise AssertionError("The distributed test accepted an unsynchronized gradient")
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        # Replay the committed worker in FP64 with identical weights, inputs and tolerance settings.
+        source = inspect.getsource(_run_distributed_norm_placement)
+        assert source.count("dtype=torch.float32") == 3
+        (root / "norm_placement_fp64.py").write_text(
+            "from tests.unit.test_norm_placement import *\n" +
+            source.replace("dtype=torch.float32", "dtype=torch.float64")
+        )
+        sys.path.insert(0, scratch)
+        for mode in ("fp32", "fp64", "missing-sync"):
+            directory = root / mode
+            directory.mkdir()
+            os.environ["NORM_DIAGNOSTIC_PRECISION"] = mode
+            _spawn_two_ranks(missing_sync if mode == "missing-sync" else measure, directory)

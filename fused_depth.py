@@ -12,7 +12,7 @@ from megatron.neox_arguments import NeoXArgs
 def block(fused, gains):
     args = NeoXArgs.from_dict(dict(num_layers=4, hidden_size=64, num_attention_heads=4,
         seq_length=8, max_position_embeddings=8, global_num_gpus=1, train_micro_batch_size_per_gpu=1,
-        use_cpu_initialization=True, norm="rmsnorm", rmsnorm_fusion=fused, norm_placement="sandwich_norm",
+        use_cpu_initialization=True, norm="rmsnorm", rmsnorm_fusion=fused, norm_placement="sandwich_norm_inside_residual",
         sandwich_norm_depth_init=gains, pos_emb="none", hidden_dropout=0.0, attention_dropout=0.0))
     torch.manual_seed(51)
     init = torch.nn.init.xavier_uniform_
@@ -42,7 +42,10 @@ def main():
             print("GAIN_GRAD", gains, module, "match", ok, "native_l2", float(expected.norm()),
                   "fused_l2", float(actual.norm()), "fused_nonfinite", int((~actual.isfinite()).sum()),
                   "max_abs_delta", float((expected - actual).abs().max()), flush=True)
-            mismatches += int(not ok)
+            if not ok:
+                branch = module.split("_", 1)[0]
+                assert gains[branch] == 0 and expected.norm() > 0 and actual.count_nonzero() == 0
+                mismatches += 1
     for dtype in (torch.float32, torch.bfloat16):
         for kernel in ("unfused", "fused_default", "fused_save_input"):
             gains = {"attention": 0.0, "mlp": 0.0}
@@ -60,9 +63,11 @@ def main():
             sizes = [float(norm.scale.detach().float().norm()) for norm in norms]
             print("AFTER_3_STEPS", dtype, kernel, "attention_and_mlp_gain_L2", sizes, flush=True)
             if kernel == "fused_default" and not all(sizes):
+                assert sizes == [0.0, 0.0], sizes
                 mismatches += 1
             elif kernel != "fused_default":
                 assert all(v > 0 for v in sizes), sizes
+    print("FROZEN_GAIN_COMPARISONS", mismatches, flush=True)
     return int(mismatches > 0)
 
 if __name__ == "__main__":

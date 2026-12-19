@@ -22,7 +22,8 @@ base = dict(global_num_gpus=1, num_layers=2, hidden_size=32, num_attention_heads
             max_position_embeddings=16, seq_length=8, train_micro_batch_size_per_gpu=1,
             norm="rmsnorm", te_layernorm_mlp=False, lr=1e-3)
 cases = [
-    (dict(norm_placement="sandwich_norm", te_mha=True), "te_mha"),
+    (dict(norm_placement="sandwich_norm_inside_residual", te_mha=True), "te_mha"),
+    (dict(norm_placement="sandwich_norm_outside_residual", te_mha=True), "te_mha"),
     (dict(norm_placement="post_norm_inside_residual", gpt_j_residual=True,
           te_columnparallel=True), "te_columnparallel"),
     (dict(norm_placement="post_norm_outside_residual", global_num_gpus=2, model_parallel_size=2,

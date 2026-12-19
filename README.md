@@ -1,105 +1,79 @@
 # GPT-NeoX normalization placement testing
 
-Tests, training configurations and raw results for GPT-NeoX's normalization placement feature. At the reviewed branch tip, new checkpoints validate the normalization layout, fused RMSNorm warns about zero gains, and the distributed test uses the same FP32 tolerances on both backends. All 185 tests in the selected CPU suite passed, and all nine distributed configurations passed on two H100s. [Pull request #1649](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Tested feature commit `095dcac`](https://github.com/aflah02/gpt-neox/commit/095dcac6f40d0a48f8ccd987992c47e5d14a77fc) · [CPU results](runs/095dcac/cpu.log) · [GPU results](runs/095dcac/nccl.log)
+All results below use GPT-NeoX `94ad38b506c112b6e172680b3279e871fda6dc41`. The selected CPU suite passed all **214 tests**, and the norm-placement module passed all **82 tests** on the two-H100 host. In two runs of the 12-configuration training matrix, **11 configurations completed both runs**. A configuration with positive RMSNorm gains failed during the first backward pass both times. [Feature revision](https://github.com/aflah02/gpt-neox/commit/94ad38b506c112b6e172680b3279e871fda6dc41) · [Pull request](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Raw results](runs/final/)
 
-The initial review and training matrix used `1ebaaac` against upstream main at `f75b29d`. The separate sequence-parallel gradient bug also reproduces on main and is tracked in issue #1651. [Initial feature commit](https://github.com/aflah02/gpt-neox/commit/1ebaaac093c9dec40bf2b35de97fcd029430f849) · [Upstream commit](https://github.com/EleutherAI/gpt-neox/commit/f75b29dcea221f8a79f10efcf2902442a2882056) · [Upstream issue #1651](https://github.com/EleutherAI/gpt-neox/issues/1651)
+## Fused final RMSNorm and sequence parallelism
 
-## Checkpoint resume
+Two ranks training with `sandwich_norm_outside_residual`, positive attention and MLP gains, `rmsnorm_fusion=True`, `sequence_parallel=True` and the final norm enabled stopped before optimizer update 1. PyTorch reported an in-place modification of the BF16 tensor saved by `FusedRMSNormAffineFunctionBackward`. Both attempts produced the same error. [First trainer log](runs/final/train-sandwich_outside_flash_tp2_sp.log) · [Repeat](runs/final/repeat/train-sandwich_outside_flash_tp2_sp.log) · [Exact configuration](runs/final/train-sandwich_outside_flash_tp2_sp.yml)
 
-Since `6e4817f`, new native checkpoints store `norm_placement` and `final_norm`. A strict resume rejects a mismatch even when all state-dict keys and shapes match. Legacy checkpoints that lack the fields still load. `sandwich_norm_depth_init` only initializes learned gain tensors, which the checkpoint restores. Changing or omitting that initializer on resume reproduced the saved logits exactly. [Fix](https://github.com/aflah02/gpt-neox/commit/6e4817f6d2bd4f0dfc195493a805293389c3b094) · [Sequential, pipeline and model-only checks](runs/checkpoint-resume-fix/compatibility.log) · [Optimized Python checks](runs/checkpoint-resume-fix/unit-optimized.log)
+Each control changed one setting in that configuration. [Control configurations and raw logs](runs/final/controls/) · [Control summary](runs/final/controls/training.tsv)
 
-The original probe trained for two AdamW updates, saved the weights, then compared logits on the same 12 tokens. All three mismatches below are now rejected. [Original measurements](runs/1ebaaac/checkpoint.log) · [Results after the fix](runs/checkpoint-resume-fix/checkpoint.log) · [Reproducer](checkpoint.py)
-
-| Saved setting | Resumed setting | Original maximum absolute logit difference |
-| --- | --- | ---: |
-| Inside-residual post-norm | Same placement | 0 |
-| Inside-residual post-norm | Omitted placement, defaults to pre-norm | 0.364260 |
-| Inside-residual post-norm | Outside-residual post-norm | 1.154423 |
-| Parameter-free RMSNorm, final norm disabled | Same setting | 0 |
-| Parameter-free RMSNorm, final norm disabled | Omitted flag, defaults to enabled | 0.742872 |
-
-## Zero gains with fused RMSNorm
-
-Set rmsnorm_fusion=False when training with a zero gain. Fused RMSNorm can leave that gain frozen.
-
-For sandwich RMSNorm with fusion enabled, configuration validation now warns when either output gain is explicitly zero or a checkpoint load could restore a zero gain. The user's fusion setting is preserved. All eight warning cases passed. [Warning implementation](https://github.com/aflah02/gpt-neox/blob/095dcac6f40d0a48f8ccd987992c47e5d14a77fc/megatron/neox_arguments/arguments.py#L1878-L1889) · [Warning tests](runs/fused-gain-warning/norm-placement.log) · [Argument reference](https://github.com/aflah02/gpt-neox/blob/095dcac6f40d0a48f8ccd987992c47e5d14a77fc/configs/neox_arguments.md#L418)
-
-With only the attention gain initialized to zero, the unfused gain gradient had L2 norm **37.03**. With only the MLP gain zero, it was **31.57**. The default memory-efficient fused backward returned zero in both cases, although forward outputs matched. After three SGD steps, both initially zero gains were still zero in fused FP32 and BF16. The unfused FP32 gain norms reached **1.199** and **1.104**. [Gradient and training measurements](runs/fused-gain-warning/fused-depth.log) · [Reproducer and save-input control](fused_depth.py)
-
-## Distributed FP32 comparison
-
-The sharded and unsharded layers are compared on two ranks, using the same FP32 inputs, weights and tolerances on CPU/Gloo and GPU/NCCL (`rtol=2e-4`, `atol=4e-5`). At `1ebaaac`, one element of `attention.dense.bias.grad` on each CPU rank differed by `3.43e-5`, exceeding the old combined tolerance of `3.19e-5`. The shared absolute tolerance now covers that roundoff. Removing sequence-parallel normalization gradient synchronization in a control run still failed the test, with a `0.13` error in `input_layernorm.weight.grad`. [Distributed test](https://github.com/aflah02/gpt-neox/blob/095dcac6f40d0a48f8ccd987992c47e5d14a77fc/tests/unit/test_norm_placement.py#L482-L606) · [Original FP32 diagnostic](runs/1ebaaac/cpu-diagnostic.log) · [Missing-sync control](runs/shared-fp32-tolerance/missing-sync.log)
-
-## Wrapped normalization gradients on upstream main
-
-Sequence parallelism can register multiple sum all-reduce hooks on the same parameter when a normalization wrapper and its child are both visited. In the two-token CPU/Gloo example, the per-rank bias contributions are `[1, 1]` and `[2, 2]`. Both ranks received `[6, 6]` instead of the expected `[3, 3]` on upstream main and on the August 2024 commit that introduced sequence parallelism. [GitHub issue](https://github.com/EleutherAI/gpt-neox/issues/1651) · [Runnable example](upstream_main_sequence_norms/issue.md) · [Main output](upstream_main_sequence_norms/gloo.log) · [2024 output](upstream_main_sequence_norms/gloo-2024.log)
-
-On main, two H100s reproduced the following gradient scales relative to an unsharded pre-norm model. Forward outputs matched in each case. The feature-branch probe also found 2× Transformer Engine block norm gradients in both post-norm layouts and 1× gradients for the four native sandwich RMSNorm modules. [Main GPU measurements](upstream_main_sequence_norms/nccl.log) · [Feature-branch measurements](runs/1ebaaac/sequence-norms.log) · [Hook registration](https://github.com/EleutherAI/gpt-neox/blob/f75b29dcea221f8a79f10efcf2902442a2882056/megatron/model/utils.py#L292-L334)
-
-| Normalization on upstream main | Inside transformer block | Final normalization in `NormPipe` |
-| --- | ---: | ---: |
-| Native LayerNorm | 1× | 2× |
-| Transformer Engine LayerNorm | 2× | 4× |
-| Transformer Engine RMSNorm | 2× | 4× |
-
-## Additional verification
-
-| Check | Result |
+| Change | Outcome |
 | --- | --- |
-| CPU regression suite | 185 passed across 11 modules at `095dcac`. The original review had 173 passes and one failure. [Current run](runs/095dcac/cpu.log) · [Original run](runs/1ebaaac/cpu.log) |
-| Two-H100 comparison | All nine native block cases passed in one NCCL test at `095dcac`, including outputs, input gradients and parameter gradients. [GPU run](runs/095dcac/nccl.log) |
-| Default placement against upstream | State tensors, outputs, input gradients and parameter gradients were bit-identical in six CPU FP32 configurations covering LayerNorm and RMSNorm with sequential, parallel and tied residuals. [Comparison log](runs/1ebaaac/parity.log) |
-| Matched resume and cached inference | Three trained models reproduced full-sequence logits exactly after a strict resume. Incremental decoding matched the final token within `1.79e-7`. [Checkpoint log](runs/checkpoint-resume-fix/checkpoint.log) |
-| Two-stage checkpoints | A two-rank Gloo test restored every parameter for all four placements, including two cases with final normalization disabled. [Pipeline log](runs/1ebaaac/pipeline.log) |
-| Hugging Face export | All 12 CLI checks rejected unsupported layouts before creating an output directory across GPT-NeoX, Llama and Mistral. [Converter results](runs/checkpoint-resume-fix/checkpoint.log) |
+| Disable RMSNorm fusion | 3 updates |
+| Disable sequence parallelism | 3 updates |
+| Disable the final norm | 3 updates |
+| Disable activation checkpointing | Same backward error before update 1 |
+| Replace FlashAttention with global attention | Same backward error before update 1 |
+| Use `sandwich_norm_inside_residual` | Same backward error before update 1 |
 
-The generated argument descriptions and defaults matched the reference. The field descriptions omit some validation rules for Transformer Engine projections and MoE with sequence sharding. The Python 3.10 generator also renders the depth-gain type as `Optional` where the reference spells out `typing.Optional[dict]`. [Argument reference](https://github.com/aflah02/gpt-neox/blob/095dcac6f40d0a48f8ccd987992c47e5d14a77fc/configs/neox_arguments.md) · [Documentation checks](runs/fused-gain-warning/docs.log)
+The logits layer gathers the final norm output along sequence dimension 1. That gather uses its input as one of the collective’s output buffers. A standalone two-rank BF16 probe measured the tensor version change from 0 to 1, then reproduced the exception in fused RMSNorm backward. Gathering along dimension 0, passing a clone, using native RMSNorm, and configuring the fused kernel to save its input each allowed backward to finish with finite, nonzero gradients. [Minimal probe](fused_gather.py) · [Five measured cases](runs/final/fused-gather.log) · [Gather implementation](https://github.com/aflah02/gpt-neox/blob/94ad38b506c112b6e172680b3279e871fda6dc41/megatron/mpu/mappings.py#L248)
 
-## Training matrix at `1ebaaac`
+## Training matrix
 
-Each of the eight configurations ran twice for three optimizer updates on two H100 PCIe GPUs, using `deepy.py train.py`, BF16, gradient accumulation, dropout, activation checkpointing and WikiText-2. All 48 updates completed with zero skipped or NaN iterations. The seven smaller cases reproduced all three losses to the printed precision. The 909,217,792-parameter sandwich run used 16 layers, hidden size 2,048 and a 512-token sequence. Its final loss was 10.81319 in the first run and 10.82919 in the repeat. The table gives the first run. [First run](runs/1ebaaac/training.tsv) · [Repeat](runs/1ebaaac/repeat/training.tsv) · [Effective YAML and trainer logs](runs/1ebaaac/) · [Training script](training.py)
+Each configuration ran twice through `deepy.py train.py` on WikiText-2 with BF16, gradient accumulation, dropout and activation checkpointing. TP and PP denote tensor and pipeline parallelism. The table shows the third-update language-model loss. The 22 successful jobs completed 66 updates with zero skipped or NaN iterations, and both workers exited cleanly in every successful job. The 909M case used 909,217,792 parameters, 16 layers, hidden size 2,048 and 512-token sequences. [First run with all three losses](runs/final/training.tsv) · [Repeat](runs/final/repeat/training.tsv) · [Training configurations](training.py)
 
-| Configuration | Step 1 loss | Step 2 loss | Step 3 loss |
-| --- | ---: | ---: | ---: |
-| [Default pre-norm, native global attention, TP=2](runs/1ebaaac/train-pre_tp2.log) | 10.85584 | 10.66611 | 10.58086 |
-| [Outside-residual post-norm, TE attention and projections, TP=2, final norm disabled](runs/1ebaaac/train-outside_te_tp2.log) | 10.85812 | 10.66880 | 10.64715 |
-| [Inside-residual post-norm, parallel residuals, FlashAttention, TP=2 with sequence sharding](runs/1ebaaac/train-inside_flash_tp2_sp.log) | 10.88465 | 10.74734 | 10.69044 |
-| [Sandwich RMSNorm with depth gains, tied parallel residuals, FlashAttention, TP=2 with sequence sharding](runs/1ebaaac/train-sandwich_flash_tp2_sp.log) | 10.85251 | 10.66394 | 10.62181 |
-| [Sandwich LayerNorm, two pipeline stages, final norm disabled](runs/1ebaaac/train-sandwich_pp2.log) | 11.06149 | 11.26864 | 10.85575 |
-| [Inside-residual post-norm, parallel residuals, two experts with the Sinkhorn router, TP=2](runs/1ebaaac/train-inside_moe_tp2.log) | 10.85727 | 10.88378 | 10.76050 |
-| [Inside-residual post-norm, packed-document masking, FlashAttention GQA, sequential engine, TP=2](runs/1ebaaac/train-inside_packed_tp2.log) | 10.86563 | 10.83198 | 10.72231 |
-| [909M-parameter sandwich RMSNorm, depth gains, FlashAttention, TP=2](runs/1ebaaac/train-sandwich_1b_tp2.log) | 11.34513 | 12.20493 | 10.81319 |
+| Configuration | First run | Repeat |
+| --- | ---: | ---: |
+| Default pre-norm, global attention, TP=2 | 10.58086 | 10.58086 |
+| Outside post-norm, Transformer Engine attention and projections, final norm disabled, TP=2 | 10.64715 | 10.64715 |
+| Inside post-norm, parallel residuals, FlashAttention and sequence parallelism, TP=2 | 10.69044 | 10.69044 |
+| Inside sandwich RMSNorm, tied parallel residuals, FlashAttention and sequence parallelism, TP=2 | 10.62181 | 10.62181 |
+| Inside sandwich LayerNorm, final norm disabled, PP=2 | 10.85575 | 10.85575 |
+| Inside sandwich parameter-free RMSNorm, final norm disabled, TP=2 | 10.41068 | 10.41068 |
+| Outside sandwich fused RMSNorm, FlashAttention and sequence parallelism, TP=2 | Failed at backward | Failed at backward |
+| Outside sandwich ScaleNorm, TP=2 | 10.80658 | 10.80658 |
+| Outside sandwich parameter-free LayerNorm, final norm disabled, PP=2 | 10.85227 | 10.85227 |
+| Inside post-norm, two experts, Sinkhorn routing, TP=2 | 10.76050 | 10.76050 |
+| Inside post-norm, packed-document masking, FlashAttention GQA, TP=2 | 10.72231 | 10.72231 |
+| 909M inside sandwich RMSNorm, positive depth gains, FlashAttention, TP=2 | 10.81464 | 10.80131 |
 
-The first matrix wrapper exited early after seven successful jobs. The eighth case ran separately, and the TSV checks both worker exits and all three optimizer updates for each case. The repeat ran all eight cases in one invocation. [First wrapper output](runs/1ebaaac/setup/training-wrapper.log) · [Eighth run](runs/1ebaaac/training-inside_packed_tp2.log) · [Repeat output](runs/1ebaaac/repeat/training.log)
+## Checkpoints, inference and export
+
+- Four models trained for two AdamW updates and produced bit-identical full-sequence logits after strict native resume. The largest absolute final-token difference in cached decoding was `1.79e-7`. All five layouts also passed the two-stage pipeline checkpoint test. [Checkpoint and cache results](runs/final/checkpoint.log) · [Pipeline results](runs/final/pipeline.log)
+- Strict resume rejected changes to `norm_placement` or `final_norm`, including weight-only loads. Swapping the two sandwich placements failed in both directions. Config parsing rejected `sandwich_norm`, and neither explicit placement accepted that label in saved checkpoint metadata. All six focused checkpoint tests passed under optimized Python. [Native resume and exporter probes](runs/final/checkpoint.log) · [Sequential and pipeline compatibility](runs/final/compatibility.log) · [Optimized Python](runs/final/checkpoint-optimized.log) · [Argument tests](runs/final/cpu.log)
+- Removing the two layout fields from a saved checkpoint still allowed loading with its matching configuration. For both sandwich placements, changing or omitting `sandwich_norm_depth_init` on resume preserved exact logits. A separate test saved zero attention gains, supplied positive initializers on restart, verified the load warning, then checked that every saved zero and the logits were restored exactly. This passed for sequential and pipeline models with fusion enabled and disabled. [Compatibility probe](checkpoint_compatibility.py) · [Results](runs/final/compatibility.log)
+- All 15 converter CLI checks rejected unsupported layouts or a disabled final norm before creating an output directory across GPT-NeoX, Llama and Mistral. The generated argument descriptions and defaults matched for all three settings. The Python 3.10 documentation generator abbreviated the depth-initializer type to `Optional` where the reference says `typing.Optional[dict]`. [Exporter checks](runs/final/checkpoint.log) · [Documentation and validation checks](runs/final/docs.log)
+
+## Zero-gain behavior
+
+For `sandwich_norm_inside_residual`, the memory-efficient fused RMSNorm kernel returned a zero gradient for a zero attention or MLP gain. The corresponding unfused gradient norms were 37.03 and 31.57. After three SGD steps from two zero gains, the fused FP32 and BF16 gains were still zero. Both the unfused and fused save-input controls learned. The configuration warning reads “Set rmsnorm_fusion=False when training with a zero gain. Fused RMSNorm can leave that gain frozen.” [Gradient measurements](runs/final/fused-depth.log) · [Probe](fused_depth.py)
+
+For `sandwich_norm_outside_residual`, zeroing either output gain made a bias-free two-block model produce all-zero outputs on all three steps with either kernel. The unfused model had zero gradients throughout. The fused model could still produce nonzero gradients, including a maximum absolute gradient of `4.10e7` with the attention gain zero. With both gains positive, all 16 parameter tensors received gradients on every step with either kernel. All nine cases passed their output and gradient checks. [Two-block training results](runs/final/sandwich-gains.log) · [Probe](sandwich_gains.py)
+
+## Distributed gradients
+
+The two-rank tensor- and sequence-parallel test compares outputs, input gradients and parameter gradients against an unsharded layer over 11 configurations. CPU/Gloo and GPU/NCCL both passed with the same FP32 tolerances (`rtol=2e-4`, `atol=4e-5`). On CPU the worst error used 66.2% of its allowed tolerance across 158 tensor comparisons per rank. Disabling norm-gradient synchronization in a negative control made both ranks fail on `input_layernorm.weight.grad`, with absolute differences of 0.13 and 0.35. The default pre-norm block also matched the upstream reference bit-for-bit in six configurations across all state tensors, outputs and gradients. [CPU suite](runs/final/cpu.log) · [GPU module](runs/final/norm-placement-gpu.log) · [NCCL test](runs/final/nccl.log) · [FP32, FP64 and missing-sync controls](runs/final/cpu-diagnostic.log) · [Default parity](runs/final/parity.log)
+
+The separate wrapped-norm bug tracked in issue #1651 also reproduced. All 19 placement/norm pairs matched forward outputs, while 41 rank-zero parameter-gradient comparisons showed extra reductions. Native trainable norms inside sandwich blocks matched their references. A wrapped final native norm received 2× gradients. Transformer Engine block norms received 2× gradients and their wrapped final norms received 4×. In the two-token Gloo example, the expected bias gradient was `[3, 3]` and the measured value was `[6, 6]`. [Upstream issue](https://github.com/EleutherAI/gpt-neox/issues/1651) · [NCCL measurements](runs/final/sequence-norms.log) · [Gloo reproduction](runs/final/wrapped-norm-gloo.log)
 
 ## Reproduce
 
-Clone this repository under `logs/norm_placement_1459_testing` in the feature checkout. The runner mounts that checkout and uses its `upstream/main` ref for baseline comparisons.
+Place this testing repository at `logs/norm_placement_1459_testing` in the GPT-NeoX checkout. From the GPT-NeoX root, select the tested revision and fetch the upstream reference used by the default-parity control.
 
 ```bash
-git clone --branch feature/norm-placement-1459 https://github.com/aflah02/gpt-neox.git
-cd gpt-neox
-git switch --detach 095dcac6f40d0a48f8ccd987992c47e5d14a77fc
-git remote add upstream https://github.com/EleutherAI/gpt-neox.git
-git fetch upstream main:refs/remotes/upstream/main
+git fetch https://github.com/aflah02/gpt-neox.git feature/norm-placement-1459
+git switch --detach 94ad38b506c112b6e172680b3279e871fda6dc41
+git fetch https://github.com/EleutherAI/gpt-neox.git main:refs/remotes/upstream/main
 git clone https://github.com/aflah02/NormPlacementTesting-NeoX.git logs/norm_placement_1459_testing
 ```
 
-Run profiles from the GPT-NeoX root. The recorded image was `eleutherai/gpt-neox:main-te`, digest `sha256:8996f97f0e34028a6f4370d8c2c4b2aab737fb761e1713ad1bffaf741c717277`, with PyTorch `2.3.0a0+ebedce2`, CUDA 12.3 and Transformer Engine 1.12.0. The CPU suite uses Gloo. The NCCL and training profiles use two GPUs. [Environment](runs/1ebaaac/environment.log) · [Runner](run.sh)
+The runner uses Docker, two CUDA GPUs, and the `eleutherai/gpt-neox:main-te` image. The recorded environment used two NVIDIA H100 PCIe GPUs, PyTorch `2.3.0a0+ebedce2`, CUDA 12.3, DeepSpeed 0.16.5, Transformer Engine 1.12.0 and FlashAttention 2.5.6. The training profiles expect `gpt2-vocab.json`, `gpt2-merges.txt` and the WikiText-2 mmap pair `wikitext2_raw/wikitext2_raw_text_document.{bin,idx}` under `logs/inter_document_attention_1b_smoke/data/`, plus installed MoE dependencies or the local packages under `logs/weight_decay_exclude_testing/moe_packages/`. The host summary script uses Python 3 and PyYAML. [Environment](runs/final/environment.log) · [Profile runner](run.sh)
 
 ```bash
 suite=logs/norm_placement_1459_testing
-export RESULTS="$PWD/$suite/runs/reproduction"
-bash "$suite/run.sh" cpu
-bash "$suite/run.sh" nccl
-bash "$suite/run.sh" checkpoint
+export NEOX_IMAGE=eleutherai/gpt-neox@sha256:8996f97f0e34028a6f4370d8c2c4b2aab737fb761e1713ad1bffaf741c717277
+bash "$suite/reproduce.sh" "$PWD/$suite/runs/reproduction"
 ```
 
-Other profiles include `environment`, `docs`, `parity` and `pipeline`. The `cpu-diagnostic` profile reads the original test at `1ebaaac` to reproduce the old FP32 discrepancy. The `fused-depth` and `sequence-norms` probes return nonzero when they detect the gradient discrepancies described above.
-
-The training profile expects GPT-2 vocabulary and merge files and the WikiText-2 mmap data under `logs/inter_document_attention_1b_smoke/data` in the GPT-NeoX checkout. The MoE case also uses the local binaries under `logs/weight_decay_exclude_testing/moe_packages`. With these inputs available, run the full matrix below or append a case name such as `sandwich_1b_tp2` to the training command. To repeat the historical training measurements, select GPT-NeoX commit `1ebaaac` first.
-
-```bash
-bash "$suite/run.sh" training
-python "$suite/summarize_training.py" "$RESULTS" > "$RESULTS/training.tsv"
-```
+The full runner continues through every profile, both training passes and all six controls. It returns nonzero when a probe or training job fails. To run one profile, use `RESULTS=/tmp/norm-results bash "$suite/run.sh" checkpoint`. To reproduce the training failure alone, replace `checkpoint` with `training sandwich_outside_flash_tp2_sp`. [Full runner](reproduce.sh) · [Training result checks](summarize_training.py)

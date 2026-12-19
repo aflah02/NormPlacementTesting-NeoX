@@ -1,0 +1,7 @@
+GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile training
+{"case": "outside_unfused", "passed": true, "exit": 0, "losses": [10.84912, 10.75039, 10.77193]}
+{"case": "outside_no_sp", "passed": true, "exit": 0, "losses": [10.84917, 10.75813, 10.76283]}
+{"case": "outside_no_checkpoint", "passed": false, "exit": 1, "losses": []}
+{"case": "outside_no_final_norm", "passed": true, "exit": 0, "losses": [10.83299, 10.77837, 10.79071]}
+{"case": "outside_global_attention", "passed": false, "exit": 1, "losses": []}
+{"case": "inside_fused", "passed": false, "exit": 1, "losses": []}

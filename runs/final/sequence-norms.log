@@ -1,0 +1,153 @@
+GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile sequence-norms
+[2026-12-19 08:24:54,578] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 08:24:54,618] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: df: /tmp/.triton/autotune/tmp/.triton/autotune: No such file or directory
+: No such file or directory
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+> initializing model parallel with size 2
+RATIO pre_norm layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
+RATIO pre_norm layernorm block.input_layernorm.bias actual/reference 0.9999999 hooks 1
+RATIO pre_norm layernorm block.post_attention_layernorm.weight actual/reference 0.9999999 hooks 1
+RATIO pre_norm layernorm block.post_attention_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO pre_norm layernorm head.norm.weight actual/reference 2.0000002 hooks 2
+RATIO pre_norm layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+FORWARD_MATCH pre_norm layernorm
+RATIO pre_norm te_layernorm block.input_layernorm.norm.weight actual/reference 1.9999998 hooks 2
+RATIO pre_norm te_layernorm block.input_layernorm.norm.bias actual/reference 1.9999998 hooks 2
+RATIO pre_norm te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO pre_norm te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO pre_norm te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO pre_norm te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+FORWARD_MATCH pre_norm te_layernorm
+RATIO pre_norm te_rmsnorm block.input_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO pre_norm te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO pre_norm te_rmsnorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+FORWARD_MATCH pre_norm te_rmsnorm
+RATIO post_norm_inside_residual layernorm block.input_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO post_norm_inside_residual layernorm block.input_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO post_norm_inside_residual layernorm block.post_attention_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO post_norm_inside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000001 hooks 1
+RATIO post_norm_inside_residual layernorm head.norm.weight actual/reference 2.0000005 hooks 2
+RATIO post_norm_inside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+FORWARD_MATCH post_norm_inside_residual layernorm
+RATIO post_norm_inside_residual te_layernorm block.input_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO post_norm_inside_residual te_layernorm block.input_layernorm.norm.bias actual/reference 1.9999998 hooks 2
+RATIO post_norm_inside_residual te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO post_norm_inside_residual te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000002 hooks 2
+RATIO post_norm_inside_residual te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO post_norm_inside_residual te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+FORWARD_MATCH post_norm_inside_residual te_layernorm
+RATIO post_norm_inside_residual te_rmsnorm block.input_layernorm.norm.weight actual/reference 1.9999996 hooks 2
+RATIO post_norm_inside_residual te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 1.9999995 hooks 2
+RATIO post_norm_inside_residual te_rmsnorm head.norm.norm.weight actual/reference 4.0000005 hooks 3
+FORWARD_MATCH post_norm_inside_residual te_rmsnorm
+RATIO post_norm_outside_residual layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
+RATIO post_norm_outside_residual layernorm block.input_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO post_norm_outside_residual layernorm block.post_attention_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO post_norm_outside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000001 hooks 1
+RATIO post_norm_outside_residual layernorm head.norm.weight actual/reference 1.9999998 hooks 2
+RATIO post_norm_outside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+FORWARD_MATCH post_norm_outside_residual layernorm
+RATIO post_norm_outside_residual te_layernorm block.input_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO post_norm_outside_residual te_layernorm block.input_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO post_norm_outside_residual te_layernorm block.post_attention_layernorm.norm.weight actual/reference 2.0000002 hooks 2
+RATIO post_norm_outside_residual te_layernorm block.post_attention_layernorm.norm.bias actual/reference 2.0000000 hooks 2
+RATIO post_norm_outside_residual te_layernorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+RATIO post_norm_outside_residual te_layernorm head.norm.norm.bias actual/reference 4.0000000 hooks 3
+FORWARD_MATCH post_norm_outside_residual te_layernorm
+RATIO post_norm_outside_residual te_rmsnorm block.input_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO post_norm_outside_residual te_rmsnorm block.post_attention_layernorm.norm.weight actual/reference 2.0000000 hooks 2
+RATIO post_norm_outside_residual te_rmsnorm head.norm.norm.weight actual/reference 4.0000000 hooks 3
+FORWARD_MATCH post_norm_outside_residual te_rmsnorm
+RATIO sandwich_norm_inside_residual layernorm block.input_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.input_layernorm.bias actual/reference 1.0000002 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.post_attention_layernorm.weight actual/reference 0.9999998 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000001 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.attention_output_layernorm.weight actual/reference 0.9999999 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.attention_output_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.mlp_output_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_inside_residual layernorm block.mlp_output_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_inside_residual layernorm head.norm.weight actual/reference 2.0000005 hooks 2
+RATIO sandwich_norm_inside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+FORWARD_MATCH sandwich_norm_inside_residual layernorm
+RATIO sandwich_norm_inside_residual rmsnorm block.input_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO sandwich_norm_inside_residual rmsnorm block.post_attention_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO sandwich_norm_inside_residual rmsnorm block.attention_output_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO sandwich_norm_inside_residual rmsnorm block.mlp_output_layernorm.scale actual/reference 0.9999999 hooks 1
+RATIO sandwich_norm_inside_residual rmsnorm head.norm.scale actual/reference 2.0000000 hooks 2
+FORWARD_MATCH sandwich_norm_inside_residual rmsnorm
+RATIO sandwich_norm_inside_residual scalenorm block.input_layernorm.g actual/reference 1.0000068 hooks 1
+RATIO sandwich_norm_inside_residual scalenorm block.post_attention_layernorm.g actual/reference 0.9999942 hooks 1
+RATIO sandwich_norm_inside_residual scalenorm block.attention_output_layernorm.g actual/reference 1.0000002 hooks 1
+RATIO sandwich_norm_inside_residual scalenorm block.mlp_output_layernorm.g actual/reference 0.9999961 hooks 1
+RATIO sandwich_norm_inside_residual scalenorm head.norm.g actual/reference 1.9999998 hooks 2
+FORWARD_MATCH sandwich_norm_inside_residual scalenorm
+FORWARD_MATCH sandwich_norm_inside_residual non_parametric_layernorm
+FORWARD_MATCH sandwich_norm_inside_residual non_parametric_rmsnorm
+RATIO sandwich_norm_outside_residual layernorm block.input_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.input_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.post_attention_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.post_attention_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.attention_output_layernorm.weight actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.attention_output_layernorm.bias actual/reference 0.9999999 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.mlp_output_layernorm.weight actual/reference 0.9999999 hooks 1
+RATIO sandwich_norm_outside_residual layernorm block.mlp_output_layernorm.bias actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual layernorm head.norm.weight actual/reference 2.0000000 hooks 2
+RATIO sandwich_norm_outside_residual layernorm head.norm.bias actual/reference 2.0000000 hooks 2
+FORWARD_MATCH sandwich_norm_outside_residual layernorm
+RATIO sandwich_norm_outside_residual rmsnorm block.input_layernorm.scale actual/reference 1.0000001 hooks 1
+RATIO sandwich_norm_outside_residual rmsnorm block.post_attention_layernorm.scale actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual rmsnorm block.attention_output_layernorm.scale actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual rmsnorm block.mlp_output_layernorm.scale actual/reference 1.0000000 hooks 1
+RATIO sandwich_norm_outside_residual rmsnorm head.norm.scale actual/reference 2.0000000 hooks 2
+FORWARD_MATCH sandwich_norm_outside_residual rmsnorm
+RATIO sandwich_norm_outside_residual scalenorm block.input_layernorm.g actual/reference 0.9999993 hooks 1
+RATIO sandwich_norm_outside_residual scalenorm block.post_attention_layernorm.g actual/reference 0.9999997 hooks 1
+RATIO sandwich_norm_outside_residual scalenorm block.attention_output_layernorm.g actual/reference 0.9999991 hooks 1
+RATIO sandwich_norm_outside_residual scalenorm block.mlp_output_layernorm.g actual/reference 1.1666666 hooks 1
+RATIO sandwich_norm_outside_residual scalenorm head.norm.g actual/reference 2.0000000 hooks 2
+FORWARD_MATCH sandwich_norm_outside_residual scalenorm
+FORWARD_MATCH sandwich_norm_outside_residual non_parametric_layernorm
+FORWARD_MATCH sandwich_norm_outside_residual non_parametric_rmsnorm
+MISMATCHED_PARAMETER_COMPARISONS 41
+[2026-12-19 08:25:32,886] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 78) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 816, in <module>
+    main()
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 812, in main
+    run(args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/run.py", line 803, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 135, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/checkout/logs/norm_placement_1459_testing/sequence_norms.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-19_08:25:32
+  host      : 0753add787d9
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 79)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_08:25:32
+  host      : 0753add787d9
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 78)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

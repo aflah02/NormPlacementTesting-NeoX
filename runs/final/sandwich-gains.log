@@ -1,0 +1,34 @@
+GPT-NeoX 94ad38b506c112b6e172680b3279e871fda6dc41 | profile sandwich-gains
+[2026-12-19 08:28:15,587] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Running 9 items in this shard
+sandwich_norm_outside_residual attention=0 mlp=0 fused=False step=1 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=0 mlp=0 fused=False step=2 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=0 mlp=0 fused=False step=3 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+.sandwich_norm_outside_residual attention=0 mlp=1 fused=False step=1 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=0 mlp=1 fused=False step=2 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=0 mlp=1 fused=False step=3 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+.sandwich_norm_outside_residual attention=1 mlp=0 fused=False step=1 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=1 mlp=0 fused=False step=2 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+sandwich_norm_outside_residual attention=1 mlp=0 fused=False step=3 max_output=0 tensors_with_nonzero_grad=0 max_grad=0
+.sandwich_norm_outside_residual attention=0 mlp=0 fused=True step=1 max_output=0 tensors_with_nonzero_grad=3 max_grad=8.20969e-09
+sandwich_norm_outside_residual attention=0 mlp=0 fused=True step=2 max_output=0 tensors_with_nonzero_grad=3 max_grad=8.20969e-09
+sandwich_norm_outside_residual attention=0 mlp=0 fused=True step=3 max_output=0 tensors_with_nonzero_grad=3 max_grad=8.20969e-09
+.sandwich_norm_outside_residual attention=0 mlp=1 fused=True step=1 max_output=0 tensors_with_nonzero_grad=3 max_grad=4.10174e+07
+sandwich_norm_outside_residual attention=0 mlp=1 fused=True step=2 max_output=0 tensors_with_nonzero_grad=3 max_grad=515842
+sandwich_norm_outside_residual attention=0 mlp=1 fused=True step=3 max_output=0 tensors_with_nonzero_grad=3 max_grad=654347
+.sandwich_norm_outside_residual attention=1 mlp=0 fused=True step=1 max_output=0 tensors_with_nonzero_grad=7 max_grad=2.6995
+sandwich_norm_outside_residual attention=1 mlp=0 fused=True step=2 max_output=0 tensors_with_nonzero_grad=7 max_grad=2.69988
+sandwich_norm_outside_residual attention=1 mlp=0 fused=True step=3 max_output=0 tensors_with_nonzero_grad=7 max_grad=2.70014
+.sandwich_norm_outside_residual attention=1 mlp=1 fused=False step=1 max_output=2.3345 tensors_with_nonzero_grad=16 max_grad=12.8311
+sandwich_norm_outside_residual attention=1 mlp=1 fused=False step=2 max_output=2.33903 tensors_with_nonzero_grad=16 max_grad=12.788
+sandwich_norm_outside_residual attention=1 mlp=1 fused=False step=3 max_output=2.34276 tensors_with_nonzero_grad=16 max_grad=12.7405
+.sandwich_norm_outside_residual attention=1 mlp=1 fused=True step=1 max_output=2.3345 tensors_with_nonzero_grad=16 max_grad=12.8311
+sandwich_norm_outside_residual attention=1 mlp=1 fused=True step=2 max_output=2.33899 tensors_with_nonzero_grad=16 max_grad=12.7888
+sandwich_norm_outside_residual attention=1 mlp=1 fused=True step=3 max_output=2.34273 tensors_with_nonzero_grad=16 max_grad=12.7413
+.sandwich_norm_inside_residual attention=0 mlp=0 fused=False step=1 max_output=3.64895 tensors_with_nonzero_grad=4 max_grad=9.22123
+sandwich_norm_inside_residual attention=0 mlp=0 fused=False step=2 max_output=3.64923 tensors_with_nonzero_grad=16 max_grad=9.22015
+sandwich_norm_inside_residual attention=0 mlp=0 fused=False step=3 max_output=3.64952 tensors_with_nonzero_grad=16 max_grad=9.22003
+.
+9 passed in 13.87s
