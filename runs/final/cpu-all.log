@@ -1,0 +1,686 @@
+GPT-NeoX d43ce68f52eaff48d8be22b69692769dac6d9a22 | profile cpu-all
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/tmp/tmp.mX6bkLQ3g9/.hypothesis/examples')
+rootdir: /tmp/tmp.mX6bkLQ3g9/tests
+configfile: pytest.ini
+plugins: forked-1.7.5, shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2
+collecting ... collected 556 items / 194 deselected / 362 selected
+Running 362 items in this shard: model/test_fused_cross_entropy.py::test_cross_entropy_routes_to_fused_implementation, model/test_fused_cross_entropy.py::test_fused_cross_entropy_matches_reference_and_uses_two_collectives, model/test_fused_cross_entropy.py::test_fused_cross_entropy_restores_half_gradient_dtype, model/test_model_train.py::test_gpt_j_attention_bias[all-4-True-True], model/test_model_train.py::test_gpt_j_attention_bias[none-4-False-False], model/test_model_train.py::test_gpt_j_attention_bias[qkv-4-True-False], model/test_model_train.py::test_gpt_j_attention_bias[qkv-2-True-False], model/test_z_loss.py::test_tensor_parallel_lm_loss_matches_dense_loss_and_gradients, neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config0-overrides0-attention_config-expected0], neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config1-overrides1-text_gen_type-input-file], neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config2-overrides2-text_gen_type-unconditional], neox_args/test_mixed_precision.py::test_emitted_precision[config0-fp16-fp16-overrides0], neox_args/test_mixed_precision.py::test_emitted_precision[config1-fp16-fp16-overrides1], neox_args/test_mixed_precision.py::test_emitted_precision[config2-bfloat16-bf16-overrides2], neox_args/test_mixed_precision.py::test_emitted_precision[config3-bfloat16-bf16-overrides3], neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[fp16-fp16], neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bf16-bfloat16], neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bfloat16-bfloat16], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config0-ValueError-fp16 is already specified], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config1-ValueError-Specify BF16 options only once], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config2-ValueError-bf16.enabled conflicts], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config3-ValueError-conflicts], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config4-ValueError-fp16.type], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config5-ValueError-fp16.fp16], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config6-ValueError-bf16.loss_scale], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config7-ValueError-fp16.unknown], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config8-TypeError-bf16.enabled], neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config9-ValueError-Unsupported precision], neox_args/test_mixed_precision.py::test_validate_effective_precision_before_emitting, neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options0-65536-2], neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options1-4294967296-1], neox_args/test_mixed_precision.py::test_pythia_1b_uses_bfloat16, neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_config_dir, neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_yml_suffix, neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_hostfile_param, neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_config_dir, neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_neox_args, neox_args/test_neoxargs_implementation.py::test_neoxargs_duplicates, neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed, neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[maximum_tokens--1], neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature--0.1], neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature-nan], neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_k--1], neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_p-1.01], neox_args/test_neoxargs_load.py::test_yaml_bool_loads_for_bool_field[false-False], neox_args/test_neoxargs_load.py::test_yaml_bool_loads_for_bool_field[true-True], neox_args/test_neoxargs_load.py::test_non_bool_for_bool_field_reports_field_and_type["false"], neox_args/test_neoxargs_load.py::test_non_bool_for_bool_field_reports_field_and_type[1], neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises, neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0], neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1], neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0], neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1], neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2], neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values3], neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys, neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup, neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params, neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params, neox_args/test_neoxargs_usage.py::test_neoxargs_usage, unit/test_attention_softclipping.py::test_softclip_attention_probs_matches_paper_formula, unit/test_attention_softclipping.py::test_fused_scale_mask_softmax_applies_softclip_after_softmax, unit/test_attention_softclipping.py::test_fused_scale_mask_softmax_is_unchanged_by_default, unit/test_attention_softclipping.py::test_attention_softmax_clipping_uses_paper_defaults, unit/test_attention_softclipping.py::test_attention_softmax_clipping_accepts_custom_bounds, unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_invalid_bounds[updates0-zeta.*greater than or equal], unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_invalid_bounds[updates1-gamma.*less than or equal], unit/test_attention_softclipping.py::test_attention_softmax_clipping_bounds_are_ignored_when_disabled, unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_unsupported_backends, unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1], unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[None-0], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[None-123], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[1-0], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[1-123], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[2-0], unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[2-123], unit/test_data_order.py::test_ordered_and_shuffled_caches_are_independent, unit/test_data_order.py::test_default_shuffle_matches_legacy_rng_sequence, unit/test_data_order.py::test_split_builder_only_preserves_training_order, unit/test_data_order.py::test_explicit_paths_only_preserve_training_order, unit/test_data_order.py::test_single_dataset_builder_passes_order_flag, unit/test_data_order.py::test_preserve_order_accepts_single_training_stream[None], unit/test_data_order.py::test_preserve_order_accepts_single_training_stream[train_paths1], unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides0-dataset_impl='gpt2'], unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides1-dataset_impl='gpt2'], unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides2-pack_impl='packed'], unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides3-pack_impl='packed'], unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides4-single training dataset], unit/test_data_order.py::test_disabled_flag_keeps_existing_configs_valid, unit/test_data_order.py::test_order_validation_runs_before_loading_data, unit/test_eval_loss_logging.py::test_eval_loss_logging_defaults_to_blended, unit/test_eval_loss_logging.py::test_eval_loss_logging_uses_configured_subset_names, unit/test_eval_loss_logging.py::test_eval_loss_logging_invalid_name_length_fails, unit/test_eval_loss_logging.py::test_eval_loss_logging_rejects_data_path_split_for_separate_mode, unit/test_eval_loss_logging.py::test_weighted_mix_aggregates_loss_before_perplexity, unit/test_eval_loss_logging.py::test_evaluate_named_data_iterators_logs_subsets_and_blended_metric, unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[partial-fragments], unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[single-partial-document], unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[label-only-final-fragment], unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[sample-padding], unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[sample-padding-after-single-token-document], unit/test_gpt_j_residual.py::test_gpt_j_residual_preserves_attention_with_zero_mlp, unit/test_gpt_j_residual.py::test_gpt_j_residual_applies_dropout_to_bias_free_mlp, unit/test_indexed_dataset.py::test_make_dataset_infers_index_format[cached], unit/test_indexed_dataset.py::test_make_dataset_infers_index_format[mmap], unit/test_launcher_scripts.py::test_preprocess_data[HFGPT2Tokenizer], unit/test_launcher_scripts.py::test_preprocess_data[HFTokenizer], unit/test_launcher_scripts.py::test_preprocess_data[GPT2BPETokenizer], unit/test_launcher_scripts.py::test_preprocess_data[CharLevelTokenizer], unit/test_launcher_scripts.py::test_preprocess_data[TiktokenTokenizer], unit/test_launcher_scripts.py::test_preprocess_data[SPMTokenizer], unit/test_learning_rates.py::test_cosine_lr_stays_at_min_lr_after_decay_iters[0], unit/test_learning_rates.py::test_cosine_lr_stays_at_min_lr_after_decay_iters[10], unit/test_learning_rates.py::test_cosine_lr_unchanged_inside_decay_window[0], unit/test_learning_rates.py::test_cosine_lr_unchanged_inside_decay_window[10], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[constant-0], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[constant-10], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[linear-0], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[linear-10], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[cosine-0], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[cosine-10], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[exponential-0], unit/test_learning_rates.py::test_lr_never_increases_after_warmup[exponential-10], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-seq-biases1-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-tied-biases2-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-parallel-biases3-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-layernorm-seq-biases4-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-seq-biases5-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-layernorm-seq-biases6-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-rmsnorm-tied-biases7-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-scalenorm-parallel-biases8-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-non_parametric_layernorm-seq-biases9-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-non_parametric_rmsnorm-tied-biases10-False-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-layernorm-seq-biases11-True-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-rmsnorm-seq-biases12-False-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-scalenorm-seq-biases13-False-True], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-non_parametric_layernorm-seq-biases14-True-False], unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-non_parametric_rmsnorm-seq-biases15-False-True], unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata, unit/test_norm_placement.py::test_post_norm_checkpoint_layout, unit/test_norm_placement.py::test_sandwich_depth_init_and_restore[sandwich_norm_inside_residual], unit/test_norm_placement.py::test_sandwich_depth_init_and_restore[sandwich_norm_outside_residual], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-norm_placement], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-final_norm], unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings3-resume_settings3-None], unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_inside_residual], unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_outside_residual], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides0-gpt_j_residual=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides1-gpt_j_residual=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides2-te_layernorm_mlp=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides3-global/flash], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides4-native], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides5-native], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides6-sequence_parallel=False], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides7-native projections], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides8-native projections], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides9-te_fp8_mha, te_columnparallel], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides10-requires], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides11-requires], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides12-exactly], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides13-positive `num_layers`], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides14-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides15-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides16-non-negative], unit/test_norm_placement.py::test_invalid_norm_configuration[overrides17-non-negative], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides0-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides1-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides2-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-False-overrides3-False], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides4-False], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-False-overrides5-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides6-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-False-overrides7-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides8-True], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides9-False], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides10-False], unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides11-False], unit/test_norm_placement.py::test_sandwich_gain_warnings[pre_norm-True-overrides12-False], unit/test_norm_placement.py::test_direct_validation, unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[False], unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[True], unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp, unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config0-only supports pre_norm], unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config1-requires final_norm=True], unit/test_norm_placement.py::test_hf_export_accepts_explicit_pre_norm, unit/test_output_layer_bias.py::test_tensor_parallel_output_layer_bias_matches_one_rank, unit/test_output_layer_bias.py::test_output_layer_bias_is_not_scaled_with_width[mup], unit/test_output_layer_bias.py::test_output_layer_bias_is_not_scaled_with_width[completep], unit/test_packed_sequence.py::test_normalize_packed_sequence_batch[single-sample], unit/test_packed_sequence.py::test_normalize_packed_sequence_batch[multi-sample-different-document-counts], unit/test_parallel_mlp.py::test_bias_free_unfused_gelu_forward_and_backward, unit/test_parameterization.py::test_logit_change_transfers_across_width_and_depth, unit/test_pipeline_tied_embeddings.py::test_tied_embeddings_survive_pipeline_checkpoint_round_trip, unit/test_prepare_data.py::test_empty_dataset_directory_is_not_a_completed_download, unit/test_prepare_data.py::test_interrupted_download_can_be_retried, unit/test_prepare_data.py::test_tokenize_raises_when_preprocess_command_fails, unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[None-False], unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[4-True], unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[2-True], unit/test_qk_layernorm.py::test_qk_norm_sharing_rejects_different_sizes, unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_accepts_opt_in, unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[False-across_heads-use_qk_norm=True], unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[True-per_head-qk_norm_type='across_heads'], unit/test_qk_layernorm.py::test_qk_norm_validation_rejects_unknown_type, unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True], unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True], unit/test_qk_layernorm.py::test_explicit_qk_norm_allows_te_model_norm_with_cross_tp_stats, unit/test_qk_layernorm.py::test_get_norm_allows_qk_norm_to_override_model_norm, unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides0], unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides1], unit/test_qk_layernorm.py::test_qk_norm_rejects_transformer_engine_attention, unit/test_qk_layernorm.py::test_renamed_use_qk_layernorm_is_rejected, unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-True-2-False-True], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False], unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False], unit/test_qk_layernorm.py::test_qk_rmsnorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_qk_norm_layernorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_non_parametric_layernorm_across_tp_has_no_affine, unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_packs_stats_into_one_collective, unit/test_qk_layernorm.py::test_qk_norm_across_tp_matches_full_projection_forward_and_backward, unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_matches_full_projection_near_zero, unit/test_qk_layernorm.py::test_qk_norm_grads_are_synced_per_mode_across_tp, unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential-no-bias], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j-no-bias], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential-no-bias], unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j-no-bias], unit/test_residual_multipliers.py::test_completep_layer_matches_mup_with_folded_multiplier, unit/test_residual_multipliers.py::test_layer_matches_hf_granite_decoder_layer, unit/test_rope_scaling.py::test_rope_scaling_matches_hf[rope_scaling0], unit/test_rope_scaling.py::test_rope_scaling_matches_hf[rope_scaling1], unit/test_rotary_proportional.py::test_partial_rotary_frequencies[overrides0-128], unit/test_rotary_proportional.py::test_partial_rotary_frequencies[overrides1-512], unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[cached-one-token], unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[cached-two-token], unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[recompute-one-token], unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[recompute-two-token], unit/test_text_generation_utils.py::test_zero_temperature_ignores_filters_and_rng[neutral-top-p], unit/test_text_generation_utils.py::test_zero_temperature_ignores_filters_and_rng[all-filters], unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.49-2], unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.5-2], unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.51-3], unit/test_text_generation_utils.py::test_prompt_generation_honors_stop_sequence_on_cpu, unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-23-1-3-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-23-1-3-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-234-23--2-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-234-23--2-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until2-12-3-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until2-12-3-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until3-1-3-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until3-1-3-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[2-3104-23-31-3-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[2-3104-23-31-3-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1204-23-12-3-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1204-23-12-3-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-12-23-12-2-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-12-23-12-2-recompute], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-01-23--1-cached], unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-01-23--1-recompute], unit/test_text_generation_utils.py::test_stop_suffix_must_be_generated_by_each_row[cached], unit/test_text_generation_utils.py::test_stop_suffix_must_be_generated_by_each_row[recompute], unit/test_text_generation_utils.py::test_cache_is_scoped_to_one_prompt[cached], unit/test_text_generation_utils.py::test_cache_is_scoped_to_one_prompt[recompute], unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[eos], unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[close], unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[error], unit/test_tokenizer.py::test_train_tokenizer, unit/test_url_accessibility.py::test_url_accessibility[pass], unit/test_url_accessibility.py::test_url_accessibility[enron], unit/test_url_accessibility.py::test_url_accessibility[pile_subset], unit/test_url_accessibility.py::test_url_accessibility[pile], unit/test_url_accessibility.py::test_url_accessibility[github], unit/test_url_accessibility.py::test_url_accessibility[arxiv], unit/test_url_accessibility.py::test_url_accessibility[europarl], unit/test_url_accessibility.py::test_url_accessibility[freelaw], unit/test_url_accessibility.py::test_url_accessibility[nih], unit/test_url_accessibility.py::test_url_accessibility[pubmed], unit/test_url_accessibility.py::test_url_accessibility[books1], unit/test_url_accessibility.py::test_url_accessibility[books3], unit/test_url_accessibility.py::test_url_accessibility[hackernews], unit/test_url_accessibility.py::test_url_accessibility[openwebtext2], unit/test_url_accessibility.py::test_url_accessibility[stackexchange], unit/test_url_accessibility.py::test_url_accessibility[ubuntu_irc], unit/test_url_accessibility.py::test_url_accessibility[youtube_subtitles], unit/test_url_accessibility.py::test_url_accessibility[c4], unit/test_url_accessibility.py::test_url_accessibility[c4_openwebtext], unit/test_url_accessibility.py::test_url_accessibility[enwik8], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides0], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides1], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides2], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides3], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides4], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides5], unit/test_v_norm.py::test_v_norm_validation_accepts[overrides6], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides0], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides1], unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides2], unit/test_v_norm.py::test_v_norm_across_tp_requires_across_heads, unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True], unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True], unit/test_v_norm.py::test_v_norm_rejects_transformer_engine_attention, unit/test_v_norm.py::test_v_norm_validation_rejects_unknown_type, unit/test_v_norm.py::test_neox_args_validate_v_norm_options, unit/test_v_norm.py::test_non_parametric_rmsnorm_is_accepted_wherever_a_norm_type_is, unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm], unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm], unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing, unit/test_v_norm.py::test_non_parametric_rmsnorm_has_no_weight_and_keeps_dtype, unit/test_v_norm.py::test_get_norm_builds_non_parametric_rmsnorm, unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-gqa], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-gqa], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-mha], unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-gqa], unit/test_v_norm.py::test_v_norm_parameter_shapes[config0-2-None], unit/test_v_norm.py::test_v_norm_parameter_shapes[config1-2-shape1], unit/test_v_norm.py::test_v_norm_parameter_shapes[config2-2-shape2], unit/test_v_norm.py::test_v_norm_parameter_shapes[config3-None-shape3], unit/test_v_norm.py::test_v_norm_inherits_model_norm_and_is_absent_when_disabled, unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[mha], unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[gqa], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-layernorm-False-2-True-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-layernorm-True-2-False-True], unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False], unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False], unit/test_v_norm.py::test_tp_grad_handling_handles_a_repeated_norm_once, unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[non_parametric_rmsnorm], unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[rmsnorm], unit/test_v_norm.py::test_v_norm_across_tp_matches_full_projection_forward_and_backward, unit/test_v_norm.py::test_hf_export_rejects_v_norm[neox], unit/test_v_norm.py::test_hf_export_rejects_v_norm[llama], unit/test_v_norm.py::test_hf_export_rejects_v_norm[mistral], unit/test_weight_decay_exclude.py::test_grouping[exclude0-decayed0], unit/test_weight_decay_exclude.py::test_grouping[exclude1-decayed1], unit/test_weight_decay_exclude.py::test_grouping[exclude2-decayed2], unit/test_weight_decay_exclude.py::test_grouping[exclude3-decayed3], unit/test_weight_decay_exclude.py::test_grouping[exclude4-decayed4], unit/test_weight_decay_exclude.py::test_grouping[exclude5-decayed5]
+
+tests/model/test_fused_cross_entropy.py::test_cross_entropy_routes_to_fused_implementation PASSED [  0%]
+tests/model/test_fused_cross_entropy.py::test_fused_cross_entropy_matches_reference_and_uses_two_collectives PASSED [  0%]
+tests/model/test_fused_cross_entropy.py::test_fused_cross_entropy_restores_half_gradient_dtype PASSED [  0%]
+tests/model/test_model_train.py::test_gpt_j_attention_bias[all-4-True-True] PASSED [  1%]
+tests/model/test_model_train.py::test_gpt_j_attention_bias[none-4-False-False] PASSED [  1%]
+tests/model/test_model_train.py::test_gpt_j_attention_bias[qkv-4-True-False] PASSED [  1%]
+tests/model/test_model_train.py::test_gpt_j_attention_bias[qkv-2-True-False] PASSED [  1%]
+tests/model/test_z_loss.py::test_tensor_parallel_lm_loss_matches_dense_loss_and_gradients PASSED [  2%]
+tests/neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config0-overrides0-attention_config-expected0] PASSED [  2%]
+tests/neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config1-overrides1-text_gen_type-input-file] PASSED [  2%]
+tests/neox_args/test_derived_defaults.py::test_worker_matches_before_launch[config2-overrides2-text_gen_type-unconditional] PASSED [  3%]
+tests/neox_args/test_mixed_precision.py::test_emitted_precision[config0-fp16-fp16-overrides0] PASSED [  3%]
+tests/neox_args/test_mixed_precision.py::test_emitted_precision[config1-fp16-fp16-overrides1] PASSED [  3%]
+tests/neox_args/test_mixed_precision.py::test_emitted_precision[config2-bfloat16-bf16-overrides2] PASSED [  3%]
+tests/neox_args/test_mixed_precision.py::test_emitted_precision[config3-bfloat16-bf16-overrides3] PASSED [  4%]
+tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[fp16-fp16] PASSED [  4%]
+tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bf16-bfloat16] PASSED [  4%]
+tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bfloat16-bfloat16] PASSED [  4%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config0-ValueError-fp16 is already specified] PASSED [  5%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config1-ValueError-Specify BF16 options only once] PASSED [  5%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config2-ValueError-bf16.enabled conflicts] PASSED [  5%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config3-ValueError-conflicts] PASSED [  6%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config4-ValueError-fp16.type] PASSED [  6%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config5-ValueError-fp16.fp16] PASSED [  6%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config6-ValueError-bf16.loss_scale] PASSED [  6%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config7-ValueError-fp16.unknown] PASSED [  7%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config8-TypeError-bf16.enabled] PASSED [  7%]
+tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config9-ValueError-Unsupported precision] PASSED [  7%]
+tests/neox_args/test_mixed_precision.py::test_validate_effective_precision_before_emitting PASSED [  8%]
+tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options0-65536-2] PASSED [  8%]
+tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options1-4294967296-1] PASSED [  8%]
+tests/neox_args/test_mixed_precision.py::test_pythia_1b_uses_bfloat16 PASSED [  8%]
+tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_config_dir PASSED [  9%]
+tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_yml_suffix PASSED [  9%]
+tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_hostfile_param PASSED [  9%]
+tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_config_dir PASSED [  9%]
+tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_neox_args PASSED [ 10%]
+tests/neox_args/test_neoxargs_implementation.py::test_neoxargs_duplicates PASSED [ 10%]
+tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed PASSED [ 10%]
+tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[maximum_tokens--1] PASSED [ 11%]
+tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature--0.1] PASSED [ 11%]
+tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature-nan] PASSED [ 11%]
+tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_k--1] PASSED [ 11%]
+tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_p-1.01] PASSED [ 12%]
+tests/neox_args/test_neoxargs_load.py::test_yaml_bool_loads_for_bool_field[false-False] PASSED [ 12%]
+tests/neox_args/test_neoxargs_load.py::test_yaml_bool_loads_for_bool_field[true-True] PASSED [ 12%]
+tests/neox_args/test_neoxargs_load.py::test_non_bool_for_bool_field_reports_field_and_type["false"] PASSED [ 12%]
+tests/neox_args/test_neoxargs_load.py::test_non_bool_for_bool_field_reports_field_and_type[1] PASSED [ 13%]
+tests/neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises PASSED [ 13%]
+tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0] PASSED [ 13%]
+tests/neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1] PASSED [ 14%]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0] PASSED [ 14%]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1] PASSED [ 14%]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2] PASSED [ 14%]
+tests/neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values3] PASSED [ 15%]
+tests/neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys PASSED [ 15%]
+tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed PASSED [ 15%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup PASSED [ 16%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation PASSED [ 16%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup PASSED [ 16%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup PASSED [ 16%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup PASSED [ 17%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup PASSED [ 17%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup PASSED [ 17%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup PASSED [ 17%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup PASSED [ 18%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params PASSED [ 18%]
+tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params PASSED [ 18%]
+tests/neox_args/test_neoxargs_usage.py::test_neoxargs_usage PASSED       [ 19%]
+tests/unit/test_attention_softclipping.py::test_softclip_attention_probs_matches_paper_formula PASSED [ 19%]
+tests/unit/test_attention_softclipping.py::test_fused_scale_mask_softmax_applies_softclip_after_softmax PASSED [ 19%]
+tests/unit/test_attention_softclipping.py::test_fused_scale_mask_softmax_is_unchanged_by_default PASSED [ 19%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_uses_paper_defaults PASSED [ 20%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_accepts_custom_bounds PASSED [ 20%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_invalid_bounds[updates0-zeta.*greater than or equal] PASSED [ 20%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_invalid_bounds[updates1-gamma.*less than or equal] PASSED [ 20%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_bounds_are_ignored_when_disabled PASSED [ 21%]
+tests/unit/test_attention_softclipping.py::test_attention_softmax_clipping_rejects_unsupported_backends PASSED [ 21%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1] PASSED [ 21%]
+tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2] PASSED [ 22%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[None-0] PASSED [ 22%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[None-123] PASSED [ 22%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[1-0] PASSED [ 22%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[1-123] PASSED [ 23%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[2-0] PASSED [ 23%]
+tests/unit/test_data_order.py::test_ordered_samples_follow_source_and_repeat_epochs[2-123] PASSED [ 23%]
+tests/unit/test_data_order.py::test_ordered_and_shuffled_caches_are_independent PASSED [ 24%]
+tests/unit/test_data_order.py::test_default_shuffle_matches_legacy_rng_sequence PASSED [ 24%]
+tests/unit/test_data_order.py::test_split_builder_only_preserves_training_order PASSED [ 24%]
+tests/unit/test_data_order.py::test_explicit_paths_only_preserve_training_order PASSED [ 24%]
+tests/unit/test_data_order.py::test_single_dataset_builder_passes_order_flag PASSED [ 25%]
+tests/unit/test_data_order.py::test_preserve_order_accepts_single_training_stream[None] PASSED [ 25%]
+tests/unit/test_data_order.py::test_preserve_order_accepts_single_training_stream[train_paths1] PASSED [ 25%]
+tests/unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides0-dataset_impl='gpt2'] PASSED [ 25%]
+tests/unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides1-dataset_impl='gpt2'] PASSED [ 26%]
+tests/unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides2-pack_impl='packed'] PASSED [ 26%]
+tests/unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides3-pack_impl='packed'] PASSED [ 26%]
+tests/unit/test_data_order.py::test_preserve_order_rejects_incompatible_configs[overrides4-single training dataset] PASSED [ 27%]
+tests/unit/test_data_order.py::test_disabled_flag_keeps_existing_configs_valid PASSED [ 27%]
+tests/unit/test_data_order.py::test_order_validation_runs_before_loading_data PASSED [ 27%]
+tests/unit/test_eval_loss_logging.py::test_eval_loss_logging_defaults_to_blended PASSED [ 27%]
+tests/unit/test_eval_loss_logging.py::test_eval_loss_logging_uses_configured_subset_names PASSED [ 28%]
+tests/unit/test_eval_loss_logging.py::test_eval_loss_logging_invalid_name_length_fails PASSED [ 28%]
+tests/unit/test_eval_loss_logging.py::test_eval_loss_logging_rejects_data_path_split_for_separate_mode PASSED [ 28%]
+tests/unit/test_eval_loss_logging.py::test_weighted_mix_aggregates_loss_before_perplexity PASSED [ 29%]
+tests/unit/test_eval_loss_logging.py::test_evaluate_named_data_iterators_logs_subsets_and_blended_metric PASSED [ 29%]
+tests/unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[partial-fragments] PASSED [ 29%]
+tests/unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[single-partial-document] PASSED [ 29%]
+tests/unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[label-only-final-fragment] PASSED [ 30%]
+tests/unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[sample-padding] PASSED [ 30%]
+tests/unit/test_gpt2_dataset.py::test_inter_document_metadata_edge_cases[sample-padding-after-single-token-document] PASSED [ 30%]
+tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_preserves_attention_with_zero_mlp PASSED [ 30%]
+tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_applies_dropout_to_bias_free_mlp PASSED [ 31%]
+tests/unit/test_indexed_dataset.py::test_make_dataset_infers_index_format[cached] PASSED [ 31%]
+tests/unit/test_indexed_dataset.py::test_make_dataset_infers_index_format[mmap] PASSED [ 31%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[HFGPT2Tokenizer] PASSED [ 32%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[HFTokenizer] PASSED [ 32%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[GPT2BPETokenizer] PASSED [ 32%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[CharLevelTokenizer] PASSED [ 32%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[TiktokenTokenizer] PASSED [ 33%]
+tests/unit/test_launcher_scripts.py::test_preprocess_data[SPMTokenizer] XFAIL [ 33%]
+tests/unit/test_learning_rates.py::test_cosine_lr_stays_at_min_lr_after_decay_iters[0] PASSED [ 33%]
+tests/unit/test_learning_rates.py::test_cosine_lr_stays_at_min_lr_after_decay_iters[10] PASSED [ 33%]
+tests/unit/test_learning_rates.py::test_cosine_lr_unchanged_inside_decay_window[0] PASSED [ 34%]
+tests/unit/test_learning_rates.py::test_cosine_lr_unchanged_inside_decay_window[10] PASSED [ 34%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[constant-0] PASSED [ 34%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[constant-10] PASSED [ 35%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[linear-0] PASSED [ 35%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[linear-10] PASSED [ 35%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[cosine-0] PASSED [ 35%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[cosine-10] PASSED [ 36%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[exponential-0] PASSED [ 36%]
+tests/unit/test_learning_rates.py::test_lr_never_increases_after_warmup[exponential-10] PASSED [ 36%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-seq-biases0-False-True] PASSED [ 37%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-seq-biases1-True-False] PASSED [ 37%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-rmsnorm-tied-biases2-False-True] PASSED [ 37%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[pre_norm-layernorm-parallel-biases3-True-True] PASSED [ 37%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_outside_residual-layernorm-seq-biases4-True-True] PASSED [ 38%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[post_norm_inside_residual-rmsnorm-seq-biases5-True-False] PASSED [ 38%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-layernorm-seq-biases6-True-True] PASSED [ 38%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-rmsnorm-tied-biases7-True-False] PASSED [ 38%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-scalenorm-parallel-biases8-True-True] PASSED [ 39%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-non_parametric_layernorm-seq-biases9-False-True] PASSED [ 39%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_inside_residual-non_parametric_rmsnorm-tied-biases10-False-False] PASSED [ 39%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-layernorm-seq-biases11-True-True] PASSED [ 40%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-rmsnorm-seq-biases12-False-False] PASSED [ 40%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-scalenorm-seq-biases13-False-True] PASSED [ 40%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-non_parametric_layernorm-seq-biases14-True-False] PASSED [ 40%]
+tests/unit/test_norm_placement.py::test_norm_placement_forward_backward[sandwich_norm_outside_residual-non_parametric_rmsnorm-seq-biases15-False-True] PASSED [ 41%]
+tests/unit/test_norm_placement.py::test_norm_cache_and_pipeline_metadata PASSED [ 41%]
+tests/unit/test_norm_placement.py::test_post_norm_checkpoint_layout PASSED [ 41%]
+tests/unit/test_norm_placement.py::test_sandwich_depth_init_and_restore[sandwich_norm_inside_residual] PASSED [ 41%]
+tests/unit/test_norm_placement.py::test_sandwich_depth_init_and_restore[sandwich_norm_outside_residual] PASSED [ 42%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings0-resume_settings0-norm_placement] PASSED [ 42%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings1-resume_settings1-norm_placement] PASSED [ 42%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings2-resume_settings2-final_norm] PASSED [ 43%]
+tests/unit/test_norm_placement.py::test_checkpoint_norm_settings[saved_settings3-resume_settings3-None] PASSED [ 43%]
+tests/unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_inside_residual] PASSED [ 43%]
+tests/unit/test_norm_placement.py::test_sandwich_checkpoint_requires_explicit_placement[sandwich_norm_outside_residual] PASSED [ 43%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides0-gpt_j_residual=False] PASSED [ 44%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides1-gpt_j_residual=False] PASSED [ 44%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides2-te_layernorm_mlp=False] PASSED [ 44%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides3-global/flash] PASSED [ 45%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides4-native] PASSED [ 45%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides5-native] PASSED [ 45%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides6-sequence_parallel=False] PASSED [ 45%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides7-native projections] PASSED [ 46%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides8-native projections] PASSED [ 46%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides9-te_fp8_mha, te_columnparallel] PASSED [ 46%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides10-requires] PASSED [ 46%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides11-requires] PASSED [ 47%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides12-exactly] PASSED [ 47%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides13-positive `num_layers`] PASSED [ 47%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides14-non-negative] PASSED [ 48%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides15-non-negative] PASSED [ 48%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides16-non-negative] PASSED [ 48%]
+tests/unit/test_norm_placement.py::test_invalid_norm_configuration[overrides17-non-negative] PASSED [ 48%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides0-True] PASSED [ 49%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides1-True] PASSED [ 49%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides2-True] PASSED [ 49%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-False-overrides3-False] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_inside_residual-True-overrides4-False] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-False-overrides5-True] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides6-True] PASSED [ 50%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-False-overrides7-True] PASSED [ 51%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides8-True] PASSED [ 51%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides9-False] PASSED [ 51%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides10-False] PASSED [ 51%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[sandwich_norm_outside_residual-True-overrides11-False] PASSED [ 52%]
+tests/unit/test_norm_placement.py::test_sandwich_gain_warnings[pre_norm-True-overrides12-False] PASSED [ 52%]
+tests/unit/test_norm_placement.py::test_direct_validation PASSED         [ 52%]
+tests/unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[False] PASSED [ 53%]
+tests/unit/test_norm_placement.py::test_final_norm_switch_keeps_pipeline_layer_slot[True] PASSED [ 53%]
+tests/unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp PASSED [ 53%]
+tests/unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config0-only supports pre_norm] PASSED [ 53%]
+tests/unit/test_norm_placement.py::test_hf_export_rejects_unrepresentable_norm_layout[config1-requires final_norm=True] PASSED [ 54%]
+tests/unit/test_norm_placement.py::test_hf_export_accepts_explicit_pre_norm PASSED [ 54%]
+tests/unit/test_output_layer_bias.py::test_tensor_parallel_output_layer_bias_matches_one_rank PASSED [ 54%]
+tests/unit/test_output_layer_bias.py::test_output_layer_bias_is_not_scaled_with_width[mup] PASSED [ 54%]
+tests/unit/test_output_layer_bias.py::test_output_layer_bias_is_not_scaled_with_width[completep] PASSED [ 55%]
+tests/unit/test_packed_sequence.py::test_normalize_packed_sequence_batch[single-sample] PASSED [ 55%]
+tests/unit/test_packed_sequence.py::test_normalize_packed_sequence_batch[multi-sample-different-document-counts] PASSED [ 55%]
+tests/unit/test_parallel_mlp.py::test_bias_free_unfused_gelu_forward_and_backward PASSED [ 56%]
+tests/unit/test_parameterization.py::test_logit_change_transfers_across_width_and_depth PASSED [ 56%]
+tests/unit/test_pipeline_tied_embeddings.py::test_tied_embeddings_survive_pipeline_checkpoint_round_trip PASSED [ 56%]
+tests/unit/test_prepare_data.py::test_empty_dataset_directory_is_not_a_completed_download PASSED [ 56%]
+tests/unit/test_prepare_data.py::test_interrupted_download_can_be_retried PASSED [ 57%]
+tests/unit/test_prepare_data.py::test_tokenize_raises_when_preprocess_command_fails PASSED [ 57%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[None-False] PASSED [ 57%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[4-True] PASSED [ 58%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_accepts_compatible_configuration[2-True] PASSED [ 58%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_sharing_rejects_different_sizes PASSED [ 58%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_accepts_opt_in PASSED [ 58%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[False-across_heads-use_qk_norm=True] PASSED [ 59%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_validation_rejects_incompatible_options[True-per_head-qk_norm_type='across_heads'] PASSED [ 59%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_validation_rejects_unknown_type PASSED [ 59%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine] PASSED [ 59%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine] PASSED [ 60%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True] PASSED [ 60%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True] PASSED [ 60%]
+tests/unit/test_qk_layernorm.py::test_explicit_qk_norm_allows_te_model_norm_with_cross_tp_stats PASSED [ 61%]
+tests/unit/test_qk_layernorm.py::test_get_norm_allows_qk_norm_to_override_model_norm PASSED [ 61%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides0] PASSED [ 61%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_options_require_qk_norm_to_be_enabled[overrides1] PASSED [ 61%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_rejects_transformer_engine_attention PASSED [ 62%]
+tests/unit/test_qk_layernorm.py::test_renamed_use_qk_layernorm_is_rejected PASSED [ 62%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False] PASSED [ 62%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True] PASSED [ 62%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-rmsnorm-True-2-False-True] PASSED [ 63%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False] PASSED [ 63%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False] PASSED [ 63%]
+tests/unit/test_qk_layernorm.py::test_qk_rmsnorm_across_tp_packs_stats_into_one_collective PASSED [ 64%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_layernorm_across_tp_packs_stats_into_one_collective PASSED [ 64%]
+tests/unit/test_qk_layernorm.py::test_non_parametric_layernorm_across_tp_has_no_affine PASSED [ 64%]
+tests/unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_packs_stats_into_one_collective PASSED [ 64%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_across_tp_matches_full_projection_forward_and_backward PASSED [ 65%]
+tests/unit/test_qk_layernorm.py::test_qk_scalenorm_across_tp_matches_full_projection_near_zero PASSED [ 65%]
+tests/unit/test_qk_layernorm.py::test_qk_norm_grads_are_synced_per_mode_across_tp PASSED [ 65%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential] PASSED [ 66%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j] PASSED [ 66%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential-no-bias] PASSED [ 66%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j-no-bias] PASSED [ 66%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential] PASSED [ 67%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j] PASSED [ 67%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential-no-bias] PASSED [ 67%]
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j-no-bias] PASSED [ 67%]
+tests/unit/test_residual_multipliers.py::test_completep_layer_matches_mup_with_folded_multiplier PASSED [ 68%]
+tests/unit/test_residual_multipliers.py::test_layer_matches_hf_granite_decoder_layer PASSED [ 68%]
+tests/unit/test_rope_scaling.py::test_rope_scaling_matches_hf[rope_scaling0] PASSED [ 68%]
+tests/unit/test_rope_scaling.py::test_rope_scaling_matches_hf[rope_scaling1] PASSED [ 69%]
+tests/unit/test_rotary_proportional.py::test_partial_rotary_frequencies[overrides0-128] PASSED [ 69%]
+tests/unit/test_rotary_proportional.py::test_partial_rotary_frequencies[overrides1-512] PASSED [ 69%]
+tests/unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[cached-one-token] PASSED [ 69%]
+tests/unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[cached-two-token] PASSED [ 70%]
+tests/unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[recompute-one-token] PASSED [ 70%]
+tests/unit/test_text_generation_utils.py::test_return_logits_starts_at_first_decode_step[recompute-two-token] PASSED [ 70%]
+tests/unit/test_text_generation_utils.py::test_zero_temperature_ignores_filters_and_rng[neutral-top-p] PASSED [ 70%]
+tests/unit/test_text_generation_utils.py::test_zero_temperature_ignores_filters_and_rng[all-filters] PASSED [ 71%]
+tests/unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.49-2] PASSED [ 71%]
+tests/unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.5-2] PASSED [ 71%]
+tests/unit/test_text_generation_utils.py::test_top_p_keeps_shortest_prefix_reaching_mass[0.51-3] PASSED [ 72%]
+tests/unit/test_text_generation_utils.py::test_prompt_generation_honors_stop_sequence_on_cpu PASSED [ 72%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-23-1-3-cached] PASSED [ 72%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-23-1-3-recompute] PASSED [ 72%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-234-23--2-cached] PASSED [ 73%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-234-23--2-recompute] PASSED [ 73%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until2-12-3-cached] PASSED [ 73%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until2-12-3-recompute] PASSED [ 74%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until3-1-3-cached] PASSED [ 74%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1234-until3-1-3-recompute] PASSED [ 74%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[2-3104-23-31-3-cached] PASSED [ 74%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[2-3104-23-31-3-recompute] PASSED [ 75%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1204-23-12-3-cached] PASSED [ 75%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-1204-23-12-3-recompute] PASSED [ 75%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-12-23-12-2-cached] PASSED [ 75%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-12-23-12-2-recompute] PASSED [ 76%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-01-23--1-cached] PASSED [ 76%]
+tests/unit/test_text_generation_utils.py::test_lm_eval_strips_complete_stop[4-01-23--1-recompute] PASSED [ 76%]
+tests/unit/test_text_generation_utils.py::test_stop_suffix_must_be_generated_by_each_row[cached] PASSED [ 77%]
+tests/unit/test_text_generation_utils.py::test_stop_suffix_must_be_generated_by_each_row[recompute] PASSED [ 77%]
+tests/unit/test_text_generation_utils.py::test_cache_is_scoped_to_one_prompt[cached] PASSED [ 77%]
+tests/unit/test_text_generation_utils.py::test_cache_is_scoped_to_one_prompt[recompute] PASSED [ 77%]
+tests/unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[eos] PASSED [ 78%]
+tests/unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[close] PASSED [ 78%]
+tests/unit/test_text_generation_utils.py::test_stream_releases_cache_on_early_exit[error] PASSED [ 78%]
+tests/unit/test_tokenizer.py::test_train_tokenizer PASSED                [ 79%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[pass] PASSED [ 79%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[enron] XFAIL [ 79%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[pile_subset] XFAIL [ 79%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[pile] XFAIL [ 80%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[github] XFAIL [ 80%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[arxiv] XFAIL [ 80%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[europarl] XFAIL [ 80%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[freelaw] XFAIL [ 81%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[nih] XFAIL  [ 81%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[pubmed] XFAIL [ 81%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[books1] XFAIL [ 82%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[books3] XFAIL [ 82%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[hackernews] XFAIL [ 82%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[openwebtext2] XFAIL [ 82%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[stackexchange] XFAIL [ 83%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[ubuntu_irc] XFAIL [ 83%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[youtube_subtitles] XFAIL [ 83%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[c4] XFAIL   [ 83%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[c4_openwebtext] XFAIL [ 84%]
+tests/unit/test_url_accessibility.py::test_url_accessibility[enwik8] PASSED [ 84%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides0] PASSED [ 84%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides1] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides2] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides3] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides4] PASSED [ 85%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides5] PASSED [ 86%]
+tests/unit/test_v_norm.py::test_v_norm_validation_accepts[overrides6] PASSED [ 86%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides0] PASSED [ 86%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides1] PASSED [ 87%]
+tests/unit/test_v_norm.py::test_v_norm_options_require_v_norm_to_be_enabled[overrides2] PASSED [ 87%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_requires_across_heads PASSED [ 87%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides0-Transformer Engine] PASSED [ 87%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides1-Transformer Engine] PASSED [ 88%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides2-rmsnorm_fusion=True] PASSED [ 88%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_rejects_internal_statistics_kernels[overrides3-layernorm_fusion=True] PASSED [ 88%]
+tests/unit/test_v_norm.py::test_v_norm_rejects_transformer_engine_attention PASSED [ 88%]
+tests/unit/test_v_norm.py::test_v_norm_validation_rejects_unknown_type PASSED [ 89%]
+tests/unit/test_v_norm.py::test_neox_args_validate_v_norm_options PASSED [ 89%]
+tests/unit/test_v_norm.py::test_non_parametric_rmsnorm_is_accepted_wherever_a_norm_type_is PASSED [ 89%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[qk_norm] PASSED [ 90%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_effective_attention_norm[v_norm] PASSED [ 90%]
+tests/unit/test_v_norm.py::test_checkpoint_checks_learned_qk_norm_sharing PASSED [ 90%]
+tests/unit/test_v_norm.py::test_non_parametric_rmsnorm_has_no_weight_and_keeps_dtype PASSED [ 90%]
+tests/unit/test_v_norm.py::test_get_norm_builds_non_parametric_rmsnorm PASSED [ 91%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-mha] PASSED [ 91%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[gemma4-gqa] PASSED [ 91%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-mha] PASSED [ 91%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[layernorm-per-head-gqa] PASSED [ 92%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-mha] PASSED [ 92%]
+tests/unit/test_v_norm.py::test_v_norm_normalizes_projected_values[rmsnorm-across-heads-gqa] PASSED [ 92%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config0-2-None] PASSED [ 93%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config1-2-shape1] PASSED [ 93%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config2-2-shape2] PASSED [ 93%]
+tests/unit/test_v_norm.py::test_v_norm_parameter_shapes[config3-None-shape3] PASSED [ 93%]
+tests/unit/test_v_norm.py::test_v_norm_inherits_model_norm_and_is_absent_when_disabled PASSED [ 94%]
+tests/unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[mha] PASSED [ 94%]
+tests/unit/test_v_norm.py::test_v_norm_cached_decoding_matches_full_forward[gqa] PASSED [ 94%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-2-True-False] PASSED [ 95%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-layernorm-False-2-True-False] PASSED [ 95%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-rmsnorm-False-2-False-True] PASSED [ 95%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-layernorm-True-2-False-True] PASSED [ 95%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[across_heads-scalenorm-True-2-False-False] PASSED [ 96%]
+tests/unit/test_v_norm.py::test_v_norm_tp_grad_handling[per_head-rmsnorm-False-1-False-False] PASSED [ 96%]
+tests/unit/test_v_norm.py::test_tp_grad_handling_handles_a_repeated_norm_once PASSED [ 96%]
+tests/unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[non_parametric_rmsnorm] PASSED [ 96%]
+tests/unit/test_v_norm.py::test_v_rmsnorm_across_tp_reduces_one_statistic[rmsnorm] PASSED [ 97%]
+tests/unit/test_v_norm.py::test_v_norm_across_tp_matches_full_projection_forward_and_backward PASSED [ 97%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[neox] PASSED    [ 97%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[llama] PASSED   [ 98%]
+tests/unit/test_v_norm.py::test_hf_export_rejects_v_norm[mistral] PASSED [ 98%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude0-decayed0] PASSED [ 98%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude1-decayed1] PASSED [ 98%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude2-decayed2] PASSED [ 99%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude3-decayed3] PASSED [ 99%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude4-decayed4] PASSED [ 99%]
+tests/unit/test_weight_decay_exclude.py::test_grouping[exclude5-decayed5] PASSED [100%]
+
+================================== XFAILURES ===================================
+______________________ test_preprocess_data[SPMTokenizer] ______________________
+
+tokenizer_type = 'SPMTokenizer'
+
+    @pytest.mark.cpu
+    def test_preprocess_data(tokenizer_type):
+        if tokenizer_type == "SPMTokenizer":
+>           pytest.xfail(
+                reason="Expected easy resolution: Need to provide a valid model file from somewhere"
+            )
+E           _pytest.outcomes.XFailed: Expected easy resolution: Need to provide a valid model file from somewhere
+
+tests/unit/test_launcher_scripts.py:35: XFailed
+________________________ test_url_accessibility[enron] _________________________
+
+dataset_name = 'enron'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_____________________ test_url_accessibility[pile_subset] ______________________
+
+dataset_name = 'pile_subset'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_________________________ test_url_accessibility[pile] _________________________
+
+dataset_name = 'pile'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+________________________ test_url_accessibility[github] ________________________
+
+dataset_name = 'github'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+________________________ test_url_accessibility[arxiv] _________________________
+
+dataset_name = 'arxiv'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_______________________ test_url_accessibility[europarl] _______________________
+
+dataset_name = 'europarl'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_______________________ test_url_accessibility[freelaw] ________________________
+
+dataset_name = 'freelaw'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_________________________ test_url_accessibility[nih] __________________________
+
+dataset_name = 'nih'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+________________________ test_url_accessibility[pubmed] ________________________
+
+dataset_name = 'pubmed'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+________________________ test_url_accessibility[books1] ________________________
+
+dataset_name = 'books1'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+________________________ test_url_accessibility[books3] ________________________
+
+dataset_name = 'books3'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+______________________ test_url_accessibility[hackernews] ______________________
+
+dataset_name = 'hackernews'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+_____________________ test_url_accessibility[openwebtext2] _____________________
+
+dataset_name = 'openwebtext2'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+____________________ test_url_accessibility[stackexchange] _____________________
+
+dataset_name = 'stackexchange'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+______________________ test_url_accessibility[ubuntu_irc] ______________________
+
+dataset_name = 'ubuntu_irc'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+__________________ test_url_accessibility[youtube_subtitles] ___________________
+
+dataset_name = 'youtube_subtitles'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+__________________________ test_url_accessibility[c4] __________________________
+
+dataset_name = 'c4'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+____________________ test_url_accessibility[c4_openwebtext] ____________________
+
+dataset_name = 'c4_openwebtext'
+
+    @pytest.mark.cpu
+    @pytest.mark.parametrize("dataset_name", list(DATA_DOWNLOADERS.keys()))
+    def test_url_accessibility(dataset_name):
+        if dataset_name == "pass":
+            return
+        elif not dataset_name == "enwik8":
+>           pytest.xfail()
+E           _pytest.outcomes.XFailed
+
+tests/unit/test_url_accessibility.py:23: XFailed
+=============================== warnings summary ===============================
+<string>:8
+  <string>:8: PytestDeprecationWarning: A private pytest class or function was used.
+
+model/test_fused_cross_entropy.py::test_cross_entropy_routes_to_fused_implementation
+  /tmp/tmp.mX6bkLQ3g9/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+model/test_fused_cross_entropy.py::test_cross_entropy_routes_to_fused_implementation
+  /tmp/tmp.mX6bkLQ3g9/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[None-expected0]
+neox_args/test_neoxargs_load.py::test_moe_layer_indices_override_expert_interval[moe_layer_indices1-expected1]
+neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values0]
+neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values1]
+neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values2]
+neox_args/test_neoxargs_load.py::test_invalid_moe_layer_indices_raise[overwrite_values3]
+  /tmp/tmp.mX6bkLQ3g9/megatron/neox_arguments/arguments.py:1490: DeprecationWarning: The 'warn' function is deprecated, use 'warning' instead
+    logging.warn(
+
+unit/test_launcher_scripts.py::test_preprocess_data[CharLevelTokenizer]
+  /tmp/tmp.mX6bkLQ3g9/megatron/tokenizer/tokenizer.py:352: DeprecationWarning: The binary mode of fromstring is deprecated, as it behaves surprisingly on unicode inputs. Use frombuffer instead
+    return list(np.fromstring(text, dtype=np.uint8))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+XFAIL tests/unit/test_launcher_scripts.py::test_preprocess_data[SPMTokenizer] - reason: Expected easy resolution: Need to provide a valid model file from somewhere
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[enron] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[pile_subset] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[pile] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[github] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[arxiv] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[europarl] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[freelaw] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[nih] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[pubmed] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[books1] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[books3] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[hackernews] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[openwebtext2] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[stackexchange] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[ubuntu_irc] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[youtube_subtitles] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[c4] - reason: 
+XFAIL tests/unit/test_url_accessibility.py::test_url_accessibility[c4_openwebtext] - reason: 
+=== 343 passed, 194 deselected, 19 xfailed, 10 warnings in 128.44s (0:02:08) ===

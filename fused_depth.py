@@ -1,10 +1,8 @@
 """Compare fused and unfused sandwich RMSNorm for supported zero and positive gains."""
-from contextlib import nullcontext
-from unittest.mock import patch
+from native_runtime import single_rank
 
 import torch
 
-from megatron import mpu
 from megatron.model.gpt2_model import gpt2_attention_mask_func
 from megatron.model.transformer import ParallelTransformerLayer
 from megatron.neox_arguments import NeoXArgs
@@ -71,6 +69,5 @@ def main():
     return int(mismatches > 0)
 
 if __name__ == "__main__":
-    with patch.object(mpu.initialize, "_MPU_WORLD_SIZE", 1), patch.object(mpu.initialize, "_MPU_RANK", 0), \
-         patch.object(mpu.get_cuda_rng_tracker(), "fork", nullcontext):
+    with single_rank("nccl"):
         raise SystemExit(main())

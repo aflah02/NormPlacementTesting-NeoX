@@ -1,7 +1,15 @@
-GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile fused-depth
-[2026-12-19 09:25:25,894] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+GPT-NeoX d43ce68f52eaff48d8be22b69692769dac6d9a22 | profile fused-depth
+[2026-12-19 09:50:05,585] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
 df: /tmp/.triton/autotune: No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 09:50:14,191] [INFO] [comm.py:658:init_distributed] cdb=None
+> initializing model parallel with size 1
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:1125:configure] Activation Checkpointing Information
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:1126:configure] ----Partition Activations False, CPU CHECKPOINTING False
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:1127:configure] ----contiguous Memory Checkpointing False with False total layers
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:1128:configure] ----Synchronization False
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:1129:configure] ----Profiling time in checkpointing False
+[2026-12-19 09:50:14,192] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 2749 and data parallel seed: 31
 GAIN_GRAD {'attention': 0.5, 'mlp': 0.75} attention_output_layernorm match True native_l2 36.63914489746094 fused_l2 36.63914108276367 fused_nonfinite 0 max_abs_delta 1.9073486328125e-06
 GAIN_GRAD {'attention': 0.5, 'mlp': 0.75} mlp_output_layernorm match True native_l2 31.572280883789062 fused_l2 31.572282791137695 fused_nonfinite 0 max_abs_delta 1.9073486328125e-06
 WARNING:root:Set rmsnorm_fusion=False when training with a zero gain. Fused RMSNorm can leave that gain frozen.

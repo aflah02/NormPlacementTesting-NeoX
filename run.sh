@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-group=${1:?choose cpu, nccl, norm-placement-gpu, cpu-diagnostic, training, checkpoint, compatibility, checkpoint-optimized, wrapped-norm-gloo, fused-gather, sandwich-gains, pipeline, parity, sequence-norms, fused-depth, docs, or environment}
+group=${1:?choose cpu, cpu-all, gpu-all, nccl, norm-placement-gpu, cpu-diagnostic, training, checkpoint, compatibility, checkpoint-optimized, wrapped-norm-gloo, fused-gather, sandwich-gains, pipeline, parity, sequence-norms, fused-depth, docs, or environment}
 shift
 suite="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$suite/../.." && pwd)"
@@ -11,13 +11,24 @@ results="$(cd "$results" && pwd)"
 image=${NEOX_IMAGE:-eleutherai/gpt-neox:main-te}
 inside=/checkout/logs/norm_placement_1459_testing
 devices=(--gpus all)
+network=none
 case "$group" in
   cpu)
     devices=(--env NVIDIA_VISIBLE_DEVICES=void --env CUDA_VISIBLE_DEVICES= --tmpfs /checkout/logs:rw,mode=1777)
-    cmd=(python -m pytest -c tests/pytest.ini -p no:cacheprovider -q -ra
+    cmd=(python -m pytest -c tests/pytest.ini -p no:cacheprovider -q -ra -m cpu
       tests/unit/test_{norm_placement,gpt_j_residual,parallel_mlp,residual_multipliers,convert_neox_to_hf_pipeline,output_layer_bias,qk_layernorm,v_norm}.py
       tests/neox_args/test_{derived_defaults,neoxargs_load,neoxargs_implementation}.py)
     ;;
+  cpu-all|gpu-all)
+    if [[ $group == cpu-all ]]; then
+      devices=(--env NVIDIA_VISIBLE_DEVICES=void --env CUDA_VISIBLE_DEVICES=)
+      network=bridge  # The repository suite checks the public Enwik8 download URL.
+    fi
+    devices+=(--volume "${NEOX_TEST_DATA:-$repo/data}:/test-data:ro")
+    if [[ -n ${NEOX_TEST_PLUGINS:-} ]]; then
+      devices+=(--volume "$NEOX_TEST_PLUGINS:/test-plugins:ro")
+    fi
+    cmd=(bash "$inside/repository_tests.sh" "$group") ;;
   cpu-diagnostic)
     devices=(--env NVIDIA_VISIBLE_DEVICES=void --env CUDA_VISIBLE_DEVICES=)
     cmd=(python "$inside/cpu_diagnostic.py") ;;
@@ -42,8 +53,8 @@ case "$group" in
   fused-depth) cmd=(python "$inside/fused_depth.py") ;;
   sequence-norms) cmd=(bash "$inside/sequence_norms.sh") ;;
   nccl) cmd=(python -m pytest -c tests/pytest.ini -p no:cacheprovider -q -ra tests/unit/test_norm_placement.py::test_native_norm_placement_tp_and_sp) ;;
-  norm-placement-gpu) cmd=(python -m pytest -c tests/pytest.ini -p no:cacheprovider -q -ra tests/unit/test_norm_placement.py) ;;
-  sandwich-gains) cmd=(python -m pytest -s -q -p no:cacheprovider "$inside/sandwich_gains.py") ;;
+  norm-placement-gpu) cmd=(env PYTHONPATH=/checkout:/checkout/logs/weight_decay_exclude_testing/moe_packages python -m pytest -c tests/pytest.ini -p no:cacheprovider -q -ra tests/unit/test_norm_placement.py) ;;
+  sandwich-gains) cmd=(python -m pytest -c tests/pytest.ini -s -q -p no:cacheprovider "$inside/sandwich_gains.py") ;;
   training) cmd=(python "$inside/training.py" /results "$@") ;;
   checkpoint) cmd=(env MASTER_ADDR=127.0.0.1 MASTER_PORT=29500 WORLD_SIZE=1 RANK=0 LOCAL_RANK=0 python "$inside/checkpoint.py") ;;
   parity) devices=(--env NVIDIA_VISIBLE_DEVICES=void --env CUDA_VISIBLE_DEVICES=); cmd=(bash "$inside/parity.sh") ;;
@@ -54,7 +65,7 @@ log_name=$group
 if [[ $group == training && $# == 1 ]]; then log_name="training-$1"; fi
 {
   echo "GPT-NeoX $revision | profile $group"
-  docker run --rm --user "${NEOX_TEST_USER:-0:0}" --network none --shm-size 2g "${devices[@]}" \
+  docker run --rm --user "${NEOX_TEST_USER:-0:0}" --network "$network" --shm-size 2g "${devices[@]}" \
   --volume "$repo:/checkout:ro" --volume "$results:/results" --workdir /checkout \
   --env PYTHONDONTWRITEBYTECODE=1 --env GIT_CONFIG_COUNT=1 --env GIT_CONFIG_KEY_0=safe.directory \
   --env GIT_CONFIG_VALUE_0=/checkout --env PYTHONPATH=/checkout --env OMP_NUM_THREADS=1 \

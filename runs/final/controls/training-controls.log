@@ -1,4 +1,4 @@
-GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile training
+GPT-NeoX d43ce68f52eaff48d8be22b69692769dac6d9a22 | profile training
 {"case": "outside_unfused", "passed": true, "exit": 0, "losses": [10.84912, 10.75039, 10.77193]}
 {"case": "outside_no_sp", "passed": true, "exit": 0, "losses": [10.84917, 10.75813, 10.76283]}
 {"case": "outside_no_checkpoint", "passed": false, "exit": 1, "losses": []}

@@ -1,10 +1,25 @@
 # GPT-NeoX normalization placement testing
 
-The feature suite ran on GPT-NeoX `84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db`. The selected CPU suite passed all **197 tests**, and the norm-placement module passed all **65 tests** on the two-H100 host. In two runs of the 12-configuration training matrix, **11 configurations completed both runs**. The remaining configuration reproduced the fused final RMSNorm gather failure tracked in upstream issue #1653. [Feature revision](https://github.com/aflah02/gpt-neox/commit/84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db) · [Pull request](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Upstream issue #1653](https://github.com/EleutherAI/gpt-neox/issues/1653) · [Raw results](runs/final/)
+The feature suite ran on GPT-NeoX `d43ce68f52eaff48d8be22b69692769dac6d9a22`. The selected CPU suite passed all **196 tests**, and the norm-placement module passed all **65 tests** on the two-H100 host. In two runs of the 12-configuration training matrix, **11 configurations completed both runs**. The remaining configuration reproduced the fused final RMSNorm gather failure tracked in upstream issue #1653. [Feature revision](https://github.com/aflah02/gpt-neox/commit/d43ce68f52eaff48d8be22b69692769dac6d9a22) · [Pull request](https://github.com/EleutherAI/gpt-neox/pull/1649) · [Upstream issue #1653](https://github.com/EleutherAI/gpt-neox/issues/1653) · [Raw results](runs/final/)
+
+## Local repository tests
+
+The two pytest selections cover all 556 collected cases. The CPU run selected every case marked `cpu`. The GPU run selected the remaining cases using the repository’s `--forked` option.
+
+| Local selection | Passed | Failed | Skipped | Expected failures |
+| --- | ---: | ---: | ---: | ---: |
+| CPU | 343 | 0 | 0 | 19 |
+| GPU host | 36 | 1 | 98 | 59 |
+
+Both HF pipeline checkpoint-conversion cases also passed on CUDA with `--forked` after receiving the `unforked` marker. Their `cpu` marker includes them in the CPU count. One skipped generation case requires four GPUs, and the host has two. [CPU run](runs/final/cpu-all.log) · [GPU run and converter checks](runs/final/gpu-all.log)
+
+The sole repository-test failure was `test_pipeline_generation_matches_single_rank[2-1-1]`. With two pipeline stages, the test fixture accessed `position_embeddings` on an `EmbeddingPipe` that lacks it. The same case reproduced the same exception on upstream main at `f75b29d`. [Upstream reproduction](upstream_main_pipeline_generation/pytest.log)
 
 ## Unit test coverage
 
-The norm-placement module has 65 pytest cases, down from 82. Its reference equations still check forward outputs, input gradients and parameter gradients for all five placements, including all five native normalization families under each sandwich layout. The two-rank test exercises eight placement, residual and sharding combinations in one launch. The suite also checks strict checkpoint loading, cache and packed pipeline metadata, configuration warnings and Hugging Face export.
+The norm-placement module has 65 pytest cases, down from 82. The 64 cases marked `cpu` run on CPU/Gloo, including the two-rank gradient comparison. The remaining case runs on a BF16-capable CUDA device with MegaBlocks and grouped GEMM. It compares outputs and gradients against the residual equation and checks that the real router and experts receive nonzero gradients. Tests that initialize CUDA in the pytest process use the repository’s `unforked` marker.
+
+The reference equations exercise native NeoX attention and MLPs for all five placements, including all five native normalization families under each sandwich layout. The two-rank worker runs the reference in real singleton tensor-parallel groups, then compares eight sharded configurations. The cache test compares token-by-token decoding with the full sequence. Final-norm slots come from a constructed GPT2ModelPipe, and checkpoint metadata comes from files written by DeepSpeed.
 
 On CPU/Gloo, coverage.py 7.6.0 measured **119 of 119 changed executable lines** and **93 of 93 branch outcomes originating on changed lines** across the seven production Python files in the PR. The previous suite covered 117 lines and 90 outcomes. Both measurements combine the pytest process and its two spawned ranks and count changes against upstream main at `f75b29d`. The added checks exercise a non-boolean final-norm flag at layer construction, depth initialization with zero layers, and successful export with explicit pre-norm settings. [Coverage by file](runs/final/unit-coverage.tsv) · [Raw branch coverage (gzip)](runs/final/unit-coverage.json.gz)
 
@@ -27,7 +42,7 @@ Each control changed one setting in that configuration. [Control configurations 
 | Replace FlashAttention with global attention | Same backward error before update 1 |
 | Use `sandwich_norm_inside_residual` | Same backward error before update 1 |
 
-The logits layer gathers the final norm output along sequence dimension 1. That gather uses its input as one of the collective’s output buffers. A standalone two-rank BF16 probe measured the tensor version change from 0 to 1, then reproduced the exception in fused RMSNorm backward. Gathering along dimension 0, passing a clone, using native RMSNorm, and configuring the fused kernel to save its input each allowed backward to finish with finite, nonzero gradients. [Minimal probe](fused_gather.py) · [Five measured cases](runs/final/fused-gather.log) · [Gather implementation](https://github.com/aflah02/gpt-neox/blob/84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db/megatron/mpu/mappings.py#L248)
+The logits layer gathers the final norm output along sequence dimension 1. That gather uses its input as one of the collective’s output buffers. A standalone two-rank BF16 probe measured the tensor version change from 0 to 1, then reproduced the exception in fused RMSNorm backward. Gathering along dimension 0, passing a clone, using native RMSNorm, and configuring the fused kernel to save its input each allowed backward to finish with finite, nonzero gradients. [Minimal probe](fused_gather.py) · [Five measured cases](runs/final/fused-gather.log) · [Gather implementation](https://github.com/aflah02/gpt-neox/blob/d43ce68f52eaff48d8be22b69692769dac6d9a22/megatron/mpu/mappings.py#L248)
 
 ## Training matrix
 
@@ -46,7 +61,7 @@ Each configuration ran twice through `deepy.py train.py` on WikiText-2 with BF16
 | Outside sandwich parameter-free LayerNorm, final norm disabled, PP=2 | 10.85227 | 10.85227 |
 | Inside post-norm, two experts, Sinkhorn routing, TP=2 | 10.76050 | 10.76050 |
 | Inside post-norm, packed-document masking, FlashAttention GQA, TP=2 | 10.72231 | 10.72231 |
-| 909M inside sandwich RMSNorm, positive depth gains, FlashAttention, TP=2 | 10.81492 | 10.81082 |
+| 909M inside sandwich RMSNorm, positive depth gains, FlashAttention, TP=2 | 10.82564 | 10.81220 |
 
 ## Checkpoints, inference and export
 
@@ -73,12 +88,14 @@ Place this testing repository at `logs/norm_placement_1459_testing` in the GPT-N
 
 ```bash
 git fetch https://github.com/aflah02/gpt-neox.git feature/norm-placement-1459
-git switch --detach 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db
+git switch --detach d43ce68f52eaff48d8be22b69692769dac6d9a22
 git fetch https://github.com/EleutherAI/gpt-neox.git main:refs/remotes/upstream/main
 git clone https://github.com/aflah02/NormPlacementTesting-NeoX.git logs/norm_placement_1459_testing
 ```
 
 The runner uses Docker, two CUDA GPUs, and the `eleutherai/gpt-neox:main-te` image. The recorded environment used two NVIDIA H100 PCIe GPUs, PyTorch `2.3.0a0+ebedce2`, CUDA 12.3, DeepSpeed 0.16.5, Transformer Engine 1.12.0 and FlashAttention 2.5.6. The training profiles expect `gpt2-vocab.json`, `gpt2-merges.txt` and the WikiText-2 mmap pair `wikitext2_raw/wikitext2_raw_text_document.{bin,idx}` under `logs/inter_document_attention_1b_smoke/data/`, plus installed MoE dependencies or the local packages under `logs/weight_decay_exclude_testing/moe_packages/`. The host summary script uses Python 3 and PyYAML. [Environment](runs/final/environment.log) · [Profile runner](run.sh)
+
+The repository-wide profiles expect a prepared test-data directory with the GPT-2 vocabulary and merges, `enwik8/enwik8_text_document.{bin,idx}`, and the standard tiktoken cache for `cl100k_base` in `tiktoken/`. Set `NEOX_TEST_DATA` to its absolute path, or use the checkout’s `data/` directory. The GPU profile uses pytest-forked. If it is installed outside the image, set `NEOX_TEST_PLUGINS` to a directory containing the plugin and its package metadata. The CPU selection makes the repository’s live HTTP HEAD request to the Enwik8 download URL. The GPU selection runs offline. [Repository test commands](repository_tests.sh)
 
 ```bash
 suite=logs/norm_placement_1459_testing
@@ -86,6 +103,6 @@ export NEOX_IMAGE=eleutherai/gpt-neox@sha256:8996f97f0e34028a6f4370d8c2c4b2aab73
 bash "$suite/reproduce.sh" "$PWD/$suite/runs/reproduction"
 ```
 
-The full runner continues through every profile, both training passes and all six controls. It returns nonzero when a probe or training job fails. To run one profile, use `RESULTS=/tmp/norm-results bash "$suite/run.sh" checkpoint`. To reproduce the training failure alone, replace `checkpoint` with `training sandwich_outside_flash_tp2_sp`. [Full runner](reproduce.sh) · [Training result checks](summarize_training.py)
+The full runner continues through both repository-wide selections, the feature profiles, both training passes and all six controls. It returns nonzero when a probe or training job fails. To run one profile, use `RESULTS=/tmp/norm-results bash "$suite/run.sh" checkpoint`. To reproduce the training failure alone, replace `checkpoint` with `training sandwich_outside_flash_tp2_sp`. [Full runner](reproduce.sh) · [Training result checks](summarize_training.py)
 
-To repeat the unit coverage measurement on CPU, set `branch = True`, `parallel = True` and `concurrency = multiprocessing` in the `[run]` section of a coverage.py configuration. Run `coverage run -m pytest -c tests/pytest.ini -q tests/unit/test_norm_placement.py`, then `coverage combine` and `coverage json`. In the seven production files listed in the coverage table, count executable lines and branch outcomes whose starting line appears on the added side of `git diff --unified=0 f75b29d...HEAD`.
+To repeat the unit coverage measurement on CPU, set `branch = True`, `parallel = True` and `concurrency = multiprocessing` in the `[run]` section of a coverage.py configuration. Run `coverage run -m pytest -c tests/pytest.ini -q -m cpu tests/unit/test_norm_placement.py`, then `coverage combine` and `coverage json`. In the seven production files listed in the coverage table, count executable lines and branch outcomes whose starting line appears on the added side of `git diff --unified=0 f75b29d...HEAD`.

@@ -1,11 +1,20 @@
-GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile sequence-norms
-[2026-12-19 09:24:42,940] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
-[2026-12-19 09:24:42,975] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
-df: df: /tmp/.triton/autotune/tmp/.triton/autotune: No such file or directory
-: No such file or directory
+GPT-NeoX d43ce68f52eaff48d8be22b69692769dac6d9a22 | profile sequence-norms
+[2026-12-19 09:49:18,988] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 09:49:19,012] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-19 09:49:28,672] [INFO] [comm.py:658:init_distributed] cdb=None
+> initializing model parallel with size 1
+[2026-12-19 09:49:28,673] [INFO] [checkpointing.py:1125:configure] Activation Checkpointing Information
+[2026-12-19 09:49:28,673] [INFO] [checkpointing.py:1126:configure] ----Partition Activations False, CPU CHECKPOINTING False
+[2026-12-19 09:49:28,673] [INFO] [checkpointing.py:1127:configure] ----contiguous Memory Checkpointing False with False total layers
+[2026-12-19 09:49:28,674] [INFO] [checkpointing.py:1128:configure] ----Synchronization False
+[2026-12-19 09:49:28,674] [INFO] [checkpointing.py:1129:configure] ----Profiling time in checkpointing False
+[2026-12-19 09:49:28,674] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 2749 and data parallel seed: 31
+[2026-12-19 09:49:28,950] [INFO] [comm.py:658:init_distributed] cdb=None
 > initializing model parallel with size 2
+[2026-12-19 09:49:55,066] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 2749 and data parallel seed: 31
 RATIO pre_norm layernorm block.input_layernorm.weight actual/reference 1.0000001 hooks 1
 RATIO pre_norm layernorm block.input_layernorm.bias actual/reference 0.9999999 hooks 1
 RATIO pre_norm layernorm block.post_attention_layernorm.weight actual/reference 0.9999999 hooks 1
@@ -111,7 +120,7 @@ FORWARD_MATCH sandwich_norm_outside_residual scalenorm
 FORWARD_MATCH sandwich_norm_outside_residual non_parametric_layernorm
 FORWARD_MATCH sandwich_norm_outside_residual non_parametric_rmsnorm
 MISMATCHED_PARAMETER_COMPARISONS 41
-[2026-12-19 09:25:21,511] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 78) of binary: /usr/bin/python
+[2026-12-19 09:50:02,266] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 78) of binary: /usr/bin/python
 Traceback (most recent call last):
   File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
     return _run_code(code, main_globals, None,
@@ -135,8 +144,8 @@ torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
 ------------------------------------------------------------
 Failures:
 [1]:
-  time      : 2026-12-19_09:25:21
-  host      : 17e46142d77e
+  time      : 2026-12-19_09:50:02
+  host      : adb664f41e25
   rank      : 1 (local_rank: 1)
   exitcode  : 1 (pid: 79)
   error_file: <N/A>
@@ -144,8 +153,8 @@ Failures:
 ------------------------------------------------------------
 Root Cause (first observed failure):
 [0]:
-  time      : 2026-12-19_09:25:21
-  host      : 17e46142d77e
+  time      : 2026-12-19_09:50:02
+  host      : adb664f41e25
   rank      : 0 (local_rank: 0)
   exitcode  : 1 (pid: 78)
   error_file: <N/A>

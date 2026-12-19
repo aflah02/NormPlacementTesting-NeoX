@@ -1,69 +1,63 @@
-"""Measure the distributed test's error budget and verify it detects a missing reduction."""
-import inspect
+"""Measure numerical error and exercise a missing reduction in an isolated checkout."""
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tarfile
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 import torch
 
-from tests.unit.test_norm_placement import _run_distributed_norm_placement
+from tests.unit.test_norm_placement import _distributed_comparisons, _run_distributed_norm_placement
 from tests.unit.test_qk_layernorm import _spawn_two_ranks
 
 
-def measure(rank, world_size, store_path):
+def measure(rank, world_size, store):
     precision = os.environ["NORM_DIAGNOSTIC_PRECISION"]
-    if precision == "fp64":
-        from norm_placement_fp64 import _run_distributed_norm_placement as worker
-    else:
-        worker = _run_distributed_norm_placement
-
-    worst = 0.0
-    name = ""
-    count = 0
-    assert_close = torch.testing.assert_close
-
-    def compare(actual, expected, **options):
-        nonlocal worst, name, count
-        limit = options["atol"] + options["rtol"] * expected.abs()
+    dtype = torch.float64 if precision == "fp64" else torch.float32
+    worst, name, count = 0.0, "", 0
+    for label, actual, expected in _distributed_comparisons(rank, world_size, store, dtype):
+        limit = 4e-5 + 2e-4 * expected.abs()
         ratio = float(((actual - expected).abs() / limit).max())
-        count += 1
         if ratio > worst:
-            worst, name = ratio, options["msg"]("").strip()
-        assert_close(actual, expected, **options)
-
-    with patch.object(torch.testing, "assert_close", compare):
-        worker(rank, world_size, store_path)
+            worst, name = ratio, label
+        torch.testing.assert_close(actual, expected, atol=4e-5, rtol=2e-4)
+        count += 1
     print(f"{precision} rank={rank} tensors={count} max_error_over_limit={worst:.6g} {name}", flush=True)
 
 
-def missing_sync(rank, world_size, store_path):
-    with patch("megatron.model.utils.mark_norms_for_sequence_parallel_grad_sync"):
-        try:
-            _run_distributed_norm_placement(rank, world_size, store_path)
-        except AssertionError as exc:
-            message = str(exc)
-            if "layernorm.weight.grad" not in message or "sequence_parallel=True" not in message:
-                raise
-            print(f"DETECTED_MISSING_SYNC rank={rank} {message}", flush=True)
-        else:
-            raise AssertionError("The distributed test accepted an unsynchronized gradient")
+def missing_sync(rank, world_size, store):
+    try:
+        _run_distributed_norm_placement(rank, world_size, store)
+    except AssertionError as exc:
+        if "layernorm.weight.grad" not in str(exc) or "sequence_parallel=True" not in str(exc):
+            raise
+        print(f"DETECTED_MISSING_SYNC rank={rank} {exc}", flush=True)
+    else:
+        raise AssertionError("The distributed test accepted an unsynchronized gradient")
 
 
 if __name__ == "__main__":
-    with TemporaryDirectory() as scratch:
-        root = Path(scratch)
-        # Replay the committed worker in FP64 with identical weights, inputs and tolerance settings.
-        source = inspect.getsource(_run_distributed_norm_placement)
-        assert source.count("dtype=torch.float32") == 3
-        (root / "norm_placement_fp64.py").write_text(
-            "from tests.unit.test_norm_placement import *\n" +
-            source.replace("dtype=torch.float32", "dtype=torch.float64")
-        )
-        sys.path.insert(0, scratch)
-        for mode in ("fp32", "fp64", "missing-sync"):
-            directory = root / mode
-            directory.mkdir()
-            os.environ["NORM_DIAGNOSTIC_PRECISION"] = mode
-            _spawn_two_ranks(missing_sync if mode == "missing-sync" else measure, directory)
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        if sys.argv[1:] == ["missing-sync"]:
+            _spawn_two_ranks(missing_sync, root)
+        else:
+            for mode in ("fp32", "fp64"):
+                store_dir = root / mode
+                store_dir.mkdir()
+                os.environ["NORM_DIAGNOSTIC_PRECISION"] = mode
+                _spawn_two_ranks(measure, store_dir)
+
+            # Remove the actual synchronization hook only in a fresh source checkout.
+            archive = root / "source.tar"
+            subprocess.run(["git", "archive", "HEAD", "-o", str(archive)], check=True)
+            with tarfile.open(archive) as checkout:
+                checkout.extractall(root)
+            source = root / "megatron/model/utils.py"
+            line = "param.register_hook(reduce_weight_grads_from_model_parallel_region)"
+            text = source.read_text()
+            assert text.count(line) == 1
+            source.write_text(text.replace(line, "pass"))
+            subprocess.run([sys.executable, str(Path(__file__).resolve()), "missing-sync"],
+                           cwd=root, env=dict(os.environ, PYTHONPATH=str(root)), check=True)

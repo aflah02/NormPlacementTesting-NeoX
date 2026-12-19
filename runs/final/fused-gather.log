@@ -1,7 +1,6 @@
-GPT-NeoX 84b1a8ed8dbd3ac50db5f3e9d53bfff522c7f6db | profile fused-gather
-[2026-12-19 09:25:42,439] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
-[2026-12-19 09:25:42,487] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
-df: /tmp/.triton/autotune: No such file or directory
+GPT-NeoX d43ce68f52eaff48d8be22b69692769dac6d9a22 | profile fused-gather
+[2026-12-19 09:50:21,881] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-19 09:50:21,895] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
 df: /tmp/.triton/autotune: No such file or directory
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
 Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
@@ -12,7 +11,7 @@ GATHER kernel=native dim=1 clone=False norm_output_version=0->1 backward=pass
 GATHER kernel=fused_save_input dim=1 clone=False norm_output_version=0->1 backward=pass
 GATHER kernel=fused dim=1 clone=True norm_output_version=0->0 backward=pass
 FUSED_GATHER_BACKWARD_FAILURES 1
-[2026-12-19 09:25:55,892] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 65) of binary: /usr/bin/python
+[2026-12-19 09:50:40,240] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 65) of binary: /usr/bin/python
 Traceback (most recent call last):
   File "/usr/local/bin/torchrun", line 8, in <module>
     sys.exit(main())
@@ -32,8 +31,8 @@ torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
 ------------------------------------------------------------
 Failures:
 [1]:
-  time      : 2026-12-19_09:25:55
-  host      : 1763472490df
+  time      : 2026-12-19_09:50:40
+  host      : 3d57fb303247
   rank      : 1 (local_rank: 1)
   exitcode  : 1 (pid: 66)
   error_file: <N/A>
@@ -41,8 +40,8 @@ Failures:
 ------------------------------------------------------------
 Root Cause (first observed failure):
 [0]:
-  time      : 2026-12-19_09:25:55
-  host      : 1763472490df
+  time      : 2026-12-19_09:50:40
+  host      : 3d57fb303247
   rank      : 0 (local_rank: 0)
   exitcode  : 1 (pid: 65)
   error_file: <N/A>

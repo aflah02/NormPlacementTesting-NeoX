@@ -18,7 +18,7 @@ run_profile() {
     fi
 }
 
-for group in environment cpu norm-placement-gpu nccl parity cpu-diagnostic docs checkpoint \
+for group in environment cpu-all gpu-all cpu norm-placement-gpu nccl parity cpu-diagnostic docs checkpoint \
     checkpoint-optimized compatibility pipeline sandwich-gains fused-depth sequence-norms wrapped-norm-gloo fused-gather; do
     run_profile "$results" "$group"
 done
